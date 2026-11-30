@@ -5,3 +5,4 @@ __pycache__/
 .env
 ~$*.docx
 海龟趋势跟踪交易系统项目规划.docx
+/data/local/
