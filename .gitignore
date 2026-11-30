@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.env
+~$*.docx
+海龟趋势跟踪交易系统项目规划.docx
