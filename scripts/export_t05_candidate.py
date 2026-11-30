@@ -1,13 +1,16 @@
 """Export the single SPY breakout used for the T05 handoff."""
 
 import csv
-from decimal import Decimal
 from pathlib import Path
+
+if __package__:
+    from .export_t07_candidates import WINDOW, breakout_candidates
+else:
+    from export_t07_candidates import WINDOW, breakout_candidates
 
 
 SAMPLES = Path(__file__).resolve().parents[1] / "data" / "samples" / "2018H1"
 SIGNAL_DATE = "2018-05-10"
-WINDOW = 20
 
 
 def candidate(bars):
@@ -15,29 +18,11 @@ def candidate(bars):
     if len(bars) <= WINDOW:
         raise ValueError("Need 20 previous sessions to evaluate the breakout")
 
-    # The first bar supplies a previous close for the second bar's true range.
-    ranges = []
-    for previous, current in zip(bars, bars[1:]):
-        high = Decimal(current["high"])
-        low = Decimal(current["low"])
-        previous_close = Decimal(previous["close"])
-        ranges.append(max(high - low, abs(high - previous_close), abs(low - previous_close)))
-
-    atr = sum(ranges[:WINDOW]) / WINDOW
-    for true_range in ranges[WINDOW:]:
-        atr = (atr * (WINDOW - 1) + true_range) / WINDOW
-
-    signal = bars[-1]
-    prior_high = max(Decimal(bar["high"]) for bar in bars[-WINDOW - 1:-1])
-    if Decimal(signal["close"]) <= prior_high or atr <= 0:
-        raise ValueError(f"No valid breakout on {signal['date']}")
-    return {
-        "symbol": signal["symbol"],
-        "signal_date": signal["date"],
-        "close": signal["close"],
-        "prior_high_20": format(prior_high, ".10f"),
-        "atr_20": format(atr, ".10f"),
-    }
+    signal_date = bars[-1]["date"]
+    for record in breakout_candidates(bars):
+        if record["signal_date"] == signal_date:
+            return record
+    raise ValueError(f"No valid breakout on {signal_date}")
 
 
 def main():
