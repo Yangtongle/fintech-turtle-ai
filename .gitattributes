@@ -1,2 +1,3 @@
 /data/market/t06-20261130/*.csv text eol=lf
 /data/signals/t06-20261130/T07_candidates.csv text eol=lf
+/data/backtests/t09-training/*.csv text eol=lf
