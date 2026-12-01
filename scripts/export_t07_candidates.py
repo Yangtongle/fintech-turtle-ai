@@ -21,10 +21,10 @@ FIELDS = ("symbol", "signal_date", "close", "prior_high_20", "atr_20")
 
 def breakout_candidates(bars):
     """Yield signals in date order for one symbol, using bars through signal close."""
-    previous_highs = deque(maxlen=WINDOW)
+    previous_highs: deque[Decimal] = deque(maxlen=WINDOW)
     previous_close = None
-    first_ranges = []
-    atr = None
+    first_ranges: list[Decimal] = []
+    atr: Decimal | None = None
     for bar in bars:
         high = Decimal(bar["high"])
         low = Decimal(bar["low"])
@@ -34,7 +34,7 @@ def breakout_candidates(bars):
             if atr is None:
                 first_ranges.append(true_range)
                 if len(first_ranges) == WINDOW:
-                    atr = sum(first_ranges) / WINDOW
+                    atr = sum(first_ranges, Decimal(0)) / WINDOW
             else:
                 atr = (atr * (WINDOW - 1) + true_range) / WINDOW
 

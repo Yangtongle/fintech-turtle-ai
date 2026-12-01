@@ -1,0 +1,84 @@
+{
+  "inputs": [
+    {
+      "file": "T07_candidates.csv",
+      "sha256": "e94f3ffda3be500a2fdaf081f69011deabc864ae57451a5c66a053ad2f9e57d7"
+    },
+    {
+      "file": "SPY_2010_2025.csv",
+      "sha256": "1b36e7147c3bc087e785516ced7d868a21e9578910ab543fd03136d99bdb0c19"
+    },
+    {
+      "file": "GLD_2010_2025.csv",
+      "sha256": "a8abba7c90dce76c7cbfb864931e87fb72e8474c852b2e9601ab0aac62628703"
+    }
+  ],
+  "training_start": "2010-01-01",
+  "sealed_test_start": "2022-01-01",
+  "features": [
+    "return_20",
+    "breakout_atr",
+    "atr_ratio"
+  ],
+  "label_horizon_sessions": 10,
+  "cost_per_fill": "0.001",
+  "model": {
+    "preprocessing": "StandardScaler",
+    "estimator": "LogisticRegression",
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "threshold": 0.5
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "counts": {
+    "input_candidates": 971,
+    "training_candidates": 709,
+    "outside_training": 262,
+    "fitted": 705,
+    "positive": 427,
+    "negative": 278,
+    "crosses_test_start": 4,
+    "incomplete_horizon": 0,
+    "insufficient_history": 0,
+    "nonpositive_atr": 0,
+    "scored": 709,
+    "accepted": 653
+  },
+  "excluded_from_fit": [
+    {
+      "symbol": "SPY",
+      "signal_date": "2021-12-27",
+      "reason": "crosses_test_start"
+    },
+    {
+      "symbol": "GLD",
+      "signal_date": "2021-12-27",
+      "reason": "crosses_test_start"
+    },
+    {
+      "symbol": "GLD",
+      "signal_date": "2021-12-30",
+      "reason": "crosses_test_start"
+    },
+    {
+      "symbol": "GLD",
+      "signal_date": "2021-12-31",
+      "reason": "crosses_test_start"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "T10_training_samples.csv",
+      "sha256": "cdb4d6c2c51946d1f3831cfb2c3b214344064ca4bb38ea4d4455a26a5994a12d"
+    },
+    {
+      "file": "T10_training_scores.csv",
+      "sha256": "9d74c237964dd9019e4f9edb4657922f08f9e5a9392fdd0fde414a7631fe0b21"
+    }
+  ]
+}
