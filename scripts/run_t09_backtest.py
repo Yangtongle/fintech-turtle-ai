@@ -61,6 +61,7 @@ class Account:
         self.shares = 0
         self.fills = []
         self.valuations = []
+        self.entry_decisions = {}  # AI signal date -> (shares at decision, buy queued for next open)
 
     def affordable_shares(self, price):
         return int(self.cash // (price * (1 + COST)))
@@ -137,6 +138,8 @@ def turtle(symbol, bars, candidates, probabilities=None):
         elif bar.date in candidates:
             if probabilities is None or probabilities[bar.date] >= AI_THRESHOLD:
                 pending_buy = bar.date
+        if probabilities is not None and bar.date in candidates:
+            account.entry_decisions[bar.date] = (account.shares, pending_buy == bar.date)
         prior_lows.append(bar.low)
         account.mark_close(bar)
     return account
@@ -149,6 +152,12 @@ def frozen_rows(path, expected_hash):
     return csv.DictReader(StringIO(raw.decode("utf-8")))
 
 
+def training_bars(symbol):
+    source = DATA / "market" / SNAPSHOT / f"{symbol}_2010_2025.csv"
+    return [Bar(r["date"], Decimal(r["open"]), Decimal(r["low"]), Decimal(r["close"]))
+            for r in frozen_rows(source, INPUT_HASHES[symbol]) if TRAIN_START <= r["date"] < TEST_START]
+
+
 def training_accounts():
     events = frozen_rows(DATA / "signals" / SNAPSHOT / "T07_candidates.csv", CANDIDATE_HASH)
     signals = {symbol: {} for symbol in INPUT_HASHES}
@@ -157,12 +166,18 @@ def training_accounts():
         if TRAIN_START <= day < TEST_START:
             signals[event["symbol"]][day] = Decimal(event["atr_20"])
     accounts = []
-    for symbol, expected_hash in INPUT_HASHES.items():
-        source = DATA / "market" / SNAPSHOT / f"{symbol}_2010_2025.csv"
-        bars = [Bar(r["date"], Decimal(r["open"]), Decimal(r["low"]), Decimal(r["close"]))
-                for r in frozen_rows(source, expected_hash) if TRAIN_START <= r["date"] < TEST_START]
+    for symbol in INPUT_HASHES:
+        bars = training_bars(symbol)
         accounts.extend((buy_and_hold(symbol, bars), turtle(symbol, bars, signals[symbol])))
     return accounts
+
+
+def write_table(path, fields, rows):
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(fields)
+        for row in rows:
+            writer.writerow(format(v, "f") if isinstance(v, Decimal) else v for v in row)
 
 
 def main():
@@ -172,12 +187,8 @@ def main():
         staged = Path(staging_dir)
         for name, row_type, attribute in (("trades.csv", Fill, "fills"),
                                            ("daily_valuation.csv", Valuation, "valuations")):
-            with (staged / name).open("w", encoding="utf-8", newline="") as stream:
-                writer = csv.writer(stream, lineterminator="\n")
-                writer.writerow(row_type._fields)
-                for account in accounts:
-                    for row in getattr(account, attribute):
-                        writer.writerow(format(v, "f") if isinstance(v, Decimal) else v for v in row)
+            rows = (row for account in accounts for row in getattr(account, attribute))
+            write_table(staged / name, row_type._fields, rows)
         for path in staged.iterdir():
             path.replace(OUTPUT / path.name)
     for account in accounts:
