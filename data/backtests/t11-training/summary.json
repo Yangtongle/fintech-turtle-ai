@@ -1,0 +1,81 @@
+{
+  "inputs": {
+    "market_snapshot": "t06-20261130",
+    "market_sha256": {
+      "SPY": "1b36e7147c3bc087e785516ced7d868a21e9578910ab543fd03136d99bdb0c19",
+      "GLD": "a8abba7c90dce76c7cbfb864931e87fb72e8474c852b2e9601ab0aac62628703"
+    },
+    "candidate_sha256": "e94f3ffda3be500a2fdaf081f69011deabc864ae57451a5c66a053ad2f9e57d7",
+    "score_sha256": "9d74c237964dd9019e4f9edb4657922f08f9e5a9392fdd0fde414a7631fe0b21",
+    "t09_baseline_sha256": {
+      "trades.csv": "82f6b98d57198a8b1c1f8df8acdd9fb36f50dbce84b36971b09a5dd01fcd2284",
+      "daily_valuation.csv": "7e681e5f61bb09876bf176f268f5bccc90b6a8f387bef907b85d91a3a34befe1"
+    }
+  },
+  "matching": {
+    "candidates": 709,
+    "scores": 709,
+    "matched": 709,
+    "duplicate_candidates": 0,
+    "duplicate_scores": 0,
+    "missing": 0,
+    "extra": 0,
+    "invalid_probability": 0,
+    "threshold_mismatch": 0,
+    "accepted": 653,
+    "rejected": 56
+  },
+  "outcomes": {
+    "filled": 105,
+    "already_held": 604,
+    "low_score": 0,
+    "end_of_period": 0,
+    "missing_open": 0,
+    "zero_quantity": 0
+  },
+  "comparison": {
+    "SPY": {
+      "trades_equal": true,
+      "turtle": {
+        "buys": 56,
+        "sells": 55,
+        "fees": "1365.3884292079625",
+        "days": 3021,
+        "ending_equity": "56877.9989778829375"
+      },
+      "turtle_ai": {
+        "buys": 56,
+        "sells": 55,
+        "fees": "1365.3884292079625",
+        "days": 3021,
+        "ending_equity": "56877.9989778829375"
+      },
+      "daily_valuation_equal": true,
+      "first_valuation_difference": null
+    },
+    "GLD": {
+      "trades_equal": true,
+      "turtle": {
+        "buys": 49,
+        "sells": 48,
+        "fees": "1180.6410075968363",
+        "days": 3021,
+        "ending_equity": "53751.9512297451637"
+      },
+      "turtle_ai": {
+        "buys": 49,
+        "sells": 48,
+        "fees": "1180.6410075968363",
+        "days": 3021,
+        "ending_equity": "53751.9512297451637"
+      },
+      "daily_valuation_equal": true,
+      "first_valuation_difference": null
+    }
+  },
+  "outputs_sha256": {
+    "daily_valuation.csv": "473c57afee99ce6a26c739b57b2b18eb8a387d5780192f2e8d6e2d2f67105e8f",
+    "decisions.csv": "e351b487e1e2cb80e504b6c68afd3f21c56325edb2708309e618eb1c9f3664c7",
+    "trades.csv": "347e82c9cc691436e3ea3ab9804eddc7de29c262a3ddadaa3a3d85df0577f835"
+  }
+}
