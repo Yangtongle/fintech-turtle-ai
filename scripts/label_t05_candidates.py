@@ -4,7 +4,9 @@ import argparse
 import csv
 import sys
 from collections import defaultdict
+from collections.abc import Iterable, Iterator
 from decimal import Decimal
+from enum import Enum
 from pathlib import Path
 
 SAMPLES = Path(__file__).resolve().parents[1] / "data" / "samples" / "2018H1"
@@ -17,18 +19,41 @@ TRAIN_START = "2010-01-01"
 TEST_START = "2022-01-01"
 
 
-def read_rows(path, required):
+class OutcomeSkip(Enum):
+    OUTSIDE_TRAINING = ("outside_training", "signal outside training period")
+    INCOMPLETE_HORIZON = ("incomplete_horizon", "incomplete ten-session window")
+    CROSSES_TEST_START = ("crosses_test_start", "exit in sealed test period")
+
+    def __init__(self, code: str, message: str) -> None:
+        self.code = code
+        self.message = message
+
+
+TrainingOutcome = dict[str, str | Decimal | int]
+
+
+def read_rows(path: Path, required: Iterable[str]) -> list[dict[str, str]]:
     with path.open(encoding="utf-8", newline="") as stream:
-        reader = csv.DictReader(stream)
-        missing = set(required).difference(reader.fieldnames or [])
-        if missing:
-            raise ValueError(f"{path}: missing columns {sorted(missing)}")
-        return list(reader)
+        return parse_rows(stream, path, required)
 
 
-def label_candidates(candidates, bars):
-    sessions = defaultdict(list)
-    positions = {}
+def parse_rows(stream: Iterable[str], path: Path, required: Iterable[str]) -> list[dict[str, str]]:
+    reader = csv.DictReader(stream)
+    missing = set(required).difference(reader.fieldnames or [])
+    if missing:
+        raise ValueError(f"{path}: missing columns {sorted(missing)}")
+    return list(reader)
+
+
+def in_training_period(date: str) -> bool:
+    return TRAIN_START <= date < TEST_START
+
+
+def candidate_sessions(
+    candidates: Iterable[dict[str, str]], bars: Iterable[dict[str, str]],
+) -> Iterator[tuple[dict[str, str], list[dict[str, str]], int]]:
+    sessions: dict[str, list[dict[str, str]]] = defaultdict(list)
+    positions: dict[tuple[str, str], int] = {}
     for bar in bars:
         symbol, day = bar["symbol"], bar["date"]
         history = sessions[symbol]
@@ -37,7 +62,6 @@ def label_candidates(candidates, bars):
         positions[symbol, day] = len(history)
         history.append(bar)
 
-    results = []
     seen = set()
     for event in candidates:
         symbol, day = key = (event["symbol"], event["signal_date"])
@@ -50,28 +74,38 @@ def label_candidates(candidates, bars):
         index = positions[key]
         if Decimal(history[index]["close"]) != Decimal(event["close"]):
             raise ValueError(f"{key}: candidate close differs from market data")
+        yield event, history, index
 
-        if not TRAIN_START <= day < TEST_START:
-            print(f"Skipped {key}: signal outside training period", file=sys.stderr)
-            continue
-        if index + HORIZON >= len(history):
-            print(f"Skipped {key}: incomplete ten-session window", file=sys.stderr)
-            continue
-        entry, exit_bar = history[index + 1], history[index + HORIZON]
-        if exit_bar["date"] >= TEST_START:
-            print(f"Skipped {key}: exit in sealed test period", file=sys.stderr)
-            continue
 
-        paid = Decimal(entry["open"]) * (1 + COST)
-        received = Decimal(exit_bar["close"]) * (1 - COST)
-        profit = received - paid
-        results.append({
-            **{name: event[name] for name in CANDIDATE_FIELDS},
-            "entry_date": entry["date"], "entry_open": entry["open"],
-            "exit_date": exit_bar["date"], "exit_close": exit_bar["close"],
-            "net_profit_per_share": profit, "net_return": profit / paid,
-            "label": int(profit > 0),
-        })
+def ten_session_outcome(history: list[dict[str, str]], index: int) -> TrainingOutcome | OutcomeSkip:
+    if not in_training_period(history[index]["date"]):
+        return OutcomeSkip.OUTSIDE_TRAINING
+    if index + HORIZON >= len(history):
+        return OutcomeSkip.INCOMPLETE_HORIZON
+    entry, exit_bar = history[index + 1], history[index + HORIZON]
+    if exit_bar["date"] >= TEST_START:
+        return OutcomeSkip.CROSSES_TEST_START
+
+    paid = Decimal(entry["open"]) * (1 + COST)
+    received = Decimal(exit_bar["close"]) * (1 - COST)
+    profit = received - paid
+    return {
+        "entry_date": entry["date"], "entry_open": entry["open"],
+        "exit_date": exit_bar["date"], "exit_close": exit_bar["close"],
+        "net_profit_per_share": profit, "net_return": profit / paid,
+        "label": int(profit > 0),
+    }
+
+
+def label_candidates(candidates, bars):
+    results = []
+    for event, history, index in candidate_sessions(candidates, bars):
+        outcome = ten_session_outcome(history, index)
+        if isinstance(outcome, OutcomeSkip):
+            key = (event["symbol"], event["signal_date"])
+            print(f"Skipped {key}: {outcome.message}", file=sys.stderr)
+            continue
+        results.append({**{name: event[name] for name in CANDIDATE_FIELDS}, **outcome})
     return results
 
 
