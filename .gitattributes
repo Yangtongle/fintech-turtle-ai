@@ -2,6 +2,7 @@
 /data/signals/t06-20261130/T07_candidates.csv text eol=lf
 /data/model/t06-20261130/*.csv text eol=lf
 /data/model/t06-20261130/T10_summary.json text eol=lf
+/data/model/t06-20261130/T12_model.json text eol=lf
 /data/backtests/t09-training/*.csv text eol=lf
 /data/backtests/t11-training/*.csv text eol=lf
 /data/backtests/t11-training/summary.json text eol=lf
