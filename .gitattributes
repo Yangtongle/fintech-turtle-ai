@@ -1,3 +1,4 @@
+/data/samples/2018H1/T05_SPY_labeled.csv text eol=lf
 /data/market/t06-20261130/*.csv text eol=lf
 /data/signals/t06-20261130/T07_candidates.csv text eol=lf
 /data/model/t06-20261130/*.csv text eol=lf
