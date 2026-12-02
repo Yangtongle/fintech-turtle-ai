@@ -4,8 +4,12 @@ import subprocess
 import sys
 import unittest
 from collections import Counter
+from datetime import date, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+from scripts.freeze_t12_model import load_frozen_model
+from scripts.label_t05_candidates import OutcomeSkip, ten_session_outcome
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = "t06-20261130"
@@ -36,6 +40,38 @@ def read_csv(path):
 
 
 class TrainT10Test(unittest.TestCase):
+    def test_frozen_model_reproduces_approved_training_scores(self):
+        _, candidates = read_csv(CANDIDATES)
+        _, spy = read_csv(MARKET / "SPY_2010_2025.csv")
+        _, gld = read_csv(MARKET / "GLD_2010_2025.csv")
+        _, approved = read_csv(ROOT / "data" / "model" / SNAPSHOT / "T10_training_scores.csv")
+        approved_by_key = {signal_key(row): row for row in approved}
+        training_candidates = [row for row in candidates if signal_key(row) in approved_by_key]
+        training_bars = [row for row in spy + gld if row["date"] < "2022-01-01"]
+
+        actual = load_frozen_model().score_candidates(training_candidates, training_bars)
+
+        self.assertEqual(len(actual), 709)
+        self.assertEqual({signal_key(row) for row in actual}, approved_by_key.keys())
+        for row in actual:
+            expected = approved_by_key[signal_key(row)]
+            self.assertAlmostEqual(row["p_positive"], float(expected["p_positive"]), delta=1e-14)
+            self.assertEqual(row["ai_accept"], int(expected["ai_accept"]))
+
+    def test_label_allows_training_end_but_excludes_test_day_and_incomplete_window(self):
+        first = date(2021, 12, 21)
+        history = [
+            {"date": (first + timedelta(days=offset)).isoformat(), "open": "999", "close": "1001"}
+            for offset in range(12)
+        ]
+
+        last_training_exit = ten_session_outcome(history, 0)
+        self.assertEqual(last_training_exit["exit_date"], "2021-12-31")
+        self.assertEqual(last_training_exit["net_profit_per_share"], 0)
+        self.assertEqual(last_training_exit["label"], 0)
+        self.assertIs(ten_session_outcome(history, 1), OutcomeSkip.CROSSES_TEST_START)
+        self.assertIs(ten_session_outcome(history, 2), OutcomeSkip.INCOMPLETE_HORIZON)
+
     def test_exports_features_and_ten_session_labels_from_frozen_inputs(self):
         with TemporaryDirectory() as temp:
             output_dir = Path(temp)
