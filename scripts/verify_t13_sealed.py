@@ -8,10 +8,13 @@ from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
 
+from scripts.export_t07_candidates import DATA
 from scripts.label_t05_candidates import COST, TEST_START
-from scripts.t13_inputs import SESSION_COUNT, Row, in_sealed_period, load_inputs
-from scripts.verify_t12_accounts import RISK, START_CASH, STOP_ATR, read_csv, require, verify_account
 from scripts.run_t13_sealed import METRIC_FIELDS, STRATEGIES
+from scripts.t13_inputs import (
+    FROZEN_BASELINE, INPUT_FILES, SESSION_COUNT, TEST_END, Row, in_sealed_period, load_inputs,
+)
+from scripts.verify_t12_accounts import RISK, START_CASH, STOP_ATR, read_csv, require, verify_account
 
 THRESHOLD = Decimal("0.50")
 TABLES = ("scores.csv", "decisions.csv", "trades.csv", "daily_valuation.csv", "metrics.csv")
@@ -126,6 +129,54 @@ def verify_metrics(valuations: Sequence[Row], fills: Sequence[Row], metrics: Seq
         require(Decimal(difference[field]) == Decimal(ai[field]) - Decimal(rule[field]), f"AI difference: {field}")
 
 
+def verify_summary(summary: dict, decisions: Sequence[Row], fills: Sequence[Row], daily: Sequence[Row]) -> None:
+    require(summary["frozen_baseline"] == FROZEN_BASELINE, "Summary: frozen baseline")
+    require(summary["signal_date_range"] == [TEST_START, TEST_END], "Summary: date range")
+    expected_hashes = {file.relative_to(DATA.parent).as_posix(): digest for file, digest in INPUT_FILES.items()}
+    require(summary["inputs_sha256"] == expected_hashes, "Summary: input hashes")
+
+    by_symbol: dict[str, dict[str, int]] = {}
+    for symbol in sorted({row["symbol"] for row in decisions}):
+        rows = [row for row in decisions if row["symbol"] == symbol]
+        accepted = sum(row["ai_accept"] == "1" for row in rows)
+        by_symbol[symbol] = {
+            "candidates": len(rows), "accepted": accepted, "rejected": len(rows) - accepted,
+            "rule_entries": sum(row["rule_outcome"] == "filled" for row in rows),
+            "ai_entries": sum(row["ai_outcome"] == "filled" for row in rows),
+            "ai_held_low_score": sum(row["ai_accept"] == "0" and row["ai_outcome"] == "already_held" for row in rows),
+            "ai_flat_low_score": sum(row["ai_outcome"] == "low_score" for row in rows),
+        }
+    require(summary["by_symbol"] == by_symbol, "Summary: per-symbol counts")
+    matching = {
+        "candidates": len(decisions), "scores": len(decisions), "matched": len(decisions),
+        "duplicate_candidates": 0, "duplicate_scores": 0, "missing": 0, "extra": 0,
+        "invalid_probability": 0, "threshold_mismatch": 0,
+        "accepted": sum(counts["accepted"] for counts in by_symbol.values()),
+        "rejected": sum(counts["rejected"] for counts in by_symbol.values()),
+    }
+    require(summary["matching"] == matching, "Summary: matching counts")
+
+    comparison = summary["comparison"]
+    for label, table in (("trades_equal", fills), ("valuations_equal", daily)):
+        rule = [{k: v for k, v in row.items() if k != "strategy"} for row in table if row["strategy"] == "turtle"]
+        ai = [{k: v for k, v in row.items() if k != "strategy"} for row in table if row["strategy"] == "turtle_ai"]
+        require(comparison[label] == (rule == ai), f"Summary: {label}")
+
+    ordered = sorted(decisions, key=lambda row: (row["signal_date"], row["symbol"]))
+    for label, fields in (
+        ("first_entry_order_difference", ("buy_scheduled",)),
+        ("first_entry_fill_difference", ("fill_date", "quantity")),
+    ):
+        first = next((row for row in ordered if any(row[f"rule_{field}"] != row[f"ai_{field}"]
+                                                    for field in fields)), None)
+        reported = comparison[label]
+        if reported is not None:
+            reported = {key: str(value) for key, value in reported.items()}
+        if first is not None and reported is not None:
+            reported["p_positive"] = format(Decimal(reported["p_positive"]), "f")
+        require(reported == first, f"Summary: {label}")
+
+
 def verify_results(output: Path) -> None:
     market, candidates = load_inputs()
     summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
@@ -143,7 +194,9 @@ def verify_results(output: Path) -> None:
         require(score["ai_accept"] == str(int(probability >= THRESHOLD)), f"{key}: acceptance flag")
     for decision in decisions:
         key = decision["symbol"], decision["signal_date"]
-        require(all(decision[field] == by_key[key][field] for field in ("p_positive", "ai_accept")),
+        score = by_key[key]
+        require(Decimal(decision["p_positive"]) == Decimal(score["p_positive"])
+                and decision["ai_accept"] == score["ai_accept"],
                 f"{key}: decision score differs from handoff")
     require(len(daily) == len(STRATEGIES) * len(market) * SESSION_COUNT, "Daily valuation count")
     for row in fills:
@@ -161,6 +214,7 @@ def verify_results(output: Path) -> None:
                 {row["signal_date"]: row for row in decisions if row["symbol"] == symbol},
             )
     verify_metrics(daily, fills, metrics)
+    verify_summary(summary, decisions, fills, daily)
     print(f"Verified {len(scores)} scores, {len(decisions)} decisions, {len(fills)} fills "
           f"and {len(daily)} valuations across {len(STRATEGIES)} strategies.")
 

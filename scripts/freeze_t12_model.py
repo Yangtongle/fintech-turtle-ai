@@ -5,6 +5,7 @@ import json
 import sys
 from collections.abc import Iterable
 from dataclasses import dataclass
+from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
@@ -58,8 +59,13 @@ class FrozenModel:
         return score_rows(rows, probabilities, self.threshold)
 
 
-def load_frozen_model(path: Path = MODEL_PATH) -> FrozenModel:
-    artifact = json.loads(path.read_text(encoding="utf-8"))
+def load_frozen_model(path: Path = MODEL_PATH, *, expected_sha256: str | None = None) -> FrozenModel:
+    raw = path.read_bytes()
+    if expected_sha256 is not None:
+        actual_sha256 = sha256(raw).hexdigest()
+        if actual_sha256 != expected_sha256:
+            raise ValueError(f"{path}: expected SHA-256 {expected_sha256}, got {actual_sha256}")
+    artifact = json.loads(raw.decode("utf-8"))
     if artifact["schema_version"] != SCHEMA_VERSION or artifact["features"] != list(FEATURE_FIELDS):
         raise ValueError(f"{path}: unsupported model schema or feature order")
 

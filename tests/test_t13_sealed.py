@@ -2,6 +2,7 @@
 
 from datetime import date, timedelta
 from decimal import Decimal as D
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -64,6 +65,9 @@ class SealedBacktestTest(unittest.TestCase):
             output = Path(directory) / "first-run"
             scores = Path(directory) / "scores.csv"
             scores.write_text("symbol,signal_date,p_positive,ai_accept\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "expected SHA-256"):
+                run_backtest(scores, output, scores_sha256="0" * 64)
+            self.assertFalse(output.exists())
             with self.assertRaisesRegex(ValueError, "missing score"):
-                run_backtest(scores, output)
+                run_backtest(scores, output, scores_sha256=sha256(scores.read_bytes()).hexdigest())
             self.assertFalse(output.exists())

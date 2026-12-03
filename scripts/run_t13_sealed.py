@@ -92,11 +92,31 @@ def compare_strategies(
     }
 
 
-def run_backtest(scores_path: Path, output_dir: Path) -> None:
+def publish_run(staged: Path, output_dir: Path) -> None:
+    files = sorted(staged.glob("*.csv")) + [staged / "summary.json"]
+    output_dir.mkdir()
+    published = []
+    try:
+        # Readers can verify a complete run once the summary appears.
+        for path in files:
+            target = output_dir / path.name
+            target.hardlink_to(path)
+            published.append(target)
+    except (OSError, KeyboardInterrupt):
+        for target in published:
+            target.unlink()
+        output_dir.rmdir()
+        raise
+
+
+def run_backtest(scores_path: Path, output_dir: Path, *, scores_sha256: str) -> None:
     if output_dir.exists() or output_dir.is_symlink():
         raise FileExistsError(f"Use a new output directory: {output_dir}")
     market, candidates = load_inputs()
     raw_scores = scores_path.read_bytes()
+    digest = sha256(raw_scores).hexdigest()
+    if digest != scores_sha256:
+        raise ValueError(f"{scores_path}: expected SHA-256 {scores_sha256}, got {digest}")
     scores = parse_rows(StringIO(raw_scores.decode("utf-8"), newline=""), scores_path, SCORE_FIELDS)
     atrs, probabilities, matching = match_period_scores(candidates, scores, period="sealed")
     accounts: dict[str, list[backtest.Account]] = {strategy: [] for strategy in STRATEGIES}
@@ -128,7 +148,7 @@ def run_backtest(scores_path: Path, output_dir: Path) -> None:
         "matching": matching,
         "by_symbol": by_symbol,
         "comparison": compare_strategies(decisions, accounts["turtle"], accounts["turtle_ai"]),
-        "metrics_delta": "ai_minus_turtle; percentage metrics differ in percentage points",
+        "metrics_delta": "ai_minus_turtle (percentage metrics differ in percentage points)",
     }
     with TemporaryDirectory(dir=output_dir.parent) as directory:
         staged = Path(directory) / "results"
@@ -147,15 +167,16 @@ def run_backtest(scores_path: Path, output_dir: Path) -> None:
                                       for path in sorted(staged.glob("*.csv"))}
         (staged / "summary.json").write_text(json.dumps(summary, indent=2, default=str) + "\n",
                                              encoding="utf-8", newline="\n")
-        staged.rename(output_dir)
+        publish_run(staged, output_dir)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scores", type=Path, required=True, help="Validated T13 scores CSV")
+    parser.add_argument("--scores-sha256", required=True, help="Published SHA-256 from the scoring handoff")
     parser.add_argument("--output-dir", type=Path, required=True, help="New directory for the complete run")
     args = parser.parse_args()
-    run_backtest(args.scores, args.output_dir)
+    run_backtest(args.scores, args.output_dir, scores_sha256=args.scores_sha256)
 
 
 if __name__ == "__main__":
