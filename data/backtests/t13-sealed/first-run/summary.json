@@ -1,0 +1,60 @@
+{
+  "frozen_baseline": "8cd8a759bfb5f30e3edd67da79da35b945ddb22d",
+  "signal_date_range": [
+    "2022-01-01",
+    "2025-12-31"
+  ],
+  "inputs_sha256": {
+    "data/market/t06-20261130/SPY_2010_2025.csv": "1b36e7147c3bc087e785516ced7d868a21e9578910ab543fd03136d99bdb0c19",
+    "data/market/t06-20261130/GLD_2010_2025.csv": "a8abba7c90dce76c7cbfb864931e87fb72e8474c852b2e9601ab0aac62628703",
+    "data/signals/t06-20261130/T07_candidates.csv": "e94f3ffda3be500a2fdaf081f69011deabc864ae57451a5c66a053ad2f9e57d7",
+    "data/model/t06-20261130/T12_model.json": "c128174bdbff7e1b869a5e01d26bcbc733340cb19f16e96d3ed68f24a3090b22"
+  },
+  "matching": {
+    "candidates": 262,
+    "scores": 262,
+    "matched": 262,
+    "duplicate_candidates": 0,
+    "duplicate_scores": 0,
+    "missing": 0,
+    "extra": 0,
+    "invalid_probability": 0,
+    "threshold_mismatch": 0,
+    "accepted": 216,
+    "rejected": 46
+  },
+  "by_symbol": {
+    "SPY": {
+      "candidates": 130,
+      "accepted": 125,
+      "rejected": 5,
+      "rule_entries": 22,
+      "ai_entries": 22,
+      "ai_held_low_score": 5,
+      "ai_flat_low_score": 0
+    },
+    "GLD": {
+      "candidates": 132,
+      "accepted": 91,
+      "rejected": 41,
+      "rule_entries": 23,
+      "ai_entries": 23,
+      "ai_held_low_score": 41,
+      "ai_flat_low_score": 0
+    }
+  },
+  "comparison": {
+    "trades_equal": true,
+    "valuations_equal": true,
+    "first_entry_order_difference": null,
+    "first_entry_fill_difference": null
+  },
+  "metrics_delta": "ai_minus_turtle (percentage metrics differ in percentage points)",
+  "outputs_sha256": {
+    "daily_valuation.csv": "b1528289d5893069e984fc03244fb489db9a2c4db7cabd9c833c0e3df29c72ca",
+    "decisions.csv": "d00f144a70542f001f856530222b97bb71b16e3750f0dfb117484e13c0f32061",
+    "metrics.csv": "d0589b6d206c980fbbfbee6a194c14a81f3f9e8e3c2bdbe03f19852fd648a2f5",
+    "scores.csv": "4f33e6ff6a07f958c49eb8765f19958e2b7826623e5eefda4eb5f8a3614b5244",
+    "trades.csv": "f6ba76e0cdee5c02f02fc3d368f90d9125eb0dabf98d37be00ee8f7bb06e395a"
+  }
+}
