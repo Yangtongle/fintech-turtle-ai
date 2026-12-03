@@ -65,6 +65,20 @@ class TrainingBacktestTest(unittest.TestCase):
             self.assertEqual((account.fills[-1].fill_price, account.fills[-1].reason),
                              (D(opening), reason))
 
+    def test_warmup_lows_enable_early_exit_without_carrying_an_account(self):
+        bars = [bar("first", 100, 99, 101), bar("entry", 100, 96, 97),
+                bar("exit", 96, 95, 96)]
+        account = turtle("GLD", bars, {"first": D(10)}, prior_lows=[D(98)] * 10,
+                         record_decisions=True)
+        self.assertEqual(account.strategy, "turtle")
+        self.assertEqual([value.date for value in account.valuations], ["first", "entry", "exit"])
+        self.assertEqual(account.valuations[0].equity, D(50000))
+        self.assertEqual(account.entry_decisions, {"first": (0, True)})
+        self.assertEqual([fill[2:] for fill in account.fills], [
+            ("first", "entry", "buy", 12, D(100), D("1.200"), "breakout"),
+            ("entry", "exit", "sell", 12, D(96), D("1.152"), "channel_exit"),
+        ])
+
     def test_missing_open_and_period_end(self):
         bars = [bar("a", 100, 99, 100), bar("b", None, 99, 100), bar("c", 100, 99, 100)]
         with self.assertWarnsRegex(UserWarning, "canceled pending order"):

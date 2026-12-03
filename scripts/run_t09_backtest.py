@@ -21,6 +21,7 @@ else:
 INITIAL_CASH = Decimal("50000")
 RISK_FRACTION = Decimal("0.005")
 AI_THRESHOLD = Decimal("0.50")
+EXIT_WINDOW = 10
 CANDIDATE_HASH = "e94f3ffda3be500a2fdaf081f69011deabc864ae57451a5c66a053ad2f9e57d7"
 OUTPUT = DATA / "backtests" / "t09-training"
 
@@ -61,7 +62,7 @@ class Account:
         self.shares = 0
         self.fills = []
         self.valuations = []
-        self.entry_decisions = {}  # AI signal date -> (shares at decision, buy queued for next open)
+        self.entry_decisions = {}  # signal date -> (shares at decision, buy queued for next open)
 
     def affordable_shares(self, price):
         return int(self.cash // (price * (1 + COST)))
@@ -97,15 +98,16 @@ def buy_and_hold(symbol, bars):
     return account
 
 
-def turtle(symbol, bars, candidates, probabilities=None):
-    """Simulate one symbol. Candidate ATRs and optional probabilities are keyed by signal date."""
+def turtle(symbol, bars, candidates, probabilities=None, *, prior_lows=(), record_decisions=False):
+    """Simulate one symbol with optional pre-period lows, oldest first."""
     if probabilities is not None:
         for day in candidates:
             p = probabilities.get(day)
             if p is None or not p.is_finite() or not 0 <= p <= 1:
                 raise ValueError(f"{symbol} {day}: missing or invalid entry probability")
     account = Account("turtle" if probabilities is None else "turtle_ai", symbol)
-    prior_lows = deque(maxlen=10)
+    recent_lows = deque(prior_lows, maxlen=EXIT_WINDOW)
+    record_decisions = record_decisions or probabilities is not None
     pending_buy = pending_exit = None
     entry_signal = stop = None
     for bar in bars:
@@ -133,14 +135,14 @@ def turtle(symbol, bars, candidates, probabilities=None):
         pending_exit = None
 
         if account.shares:
-            if len(prior_lows) == 10 and bar.close < min(prior_lows):
+            if len(recent_lows) == EXIT_WINDOW and bar.close < min(recent_lows):
                 pending_exit = bar.date
         elif bar.date in candidates:
             if probabilities is None or probabilities[bar.date] >= AI_THRESHOLD:
                 pending_buy = bar.date
-        if probabilities is not None and bar.date in candidates:
+        if record_decisions and bar.date in candidates:
             account.entry_decisions[bar.date] = (account.shares, pending_buy == bar.date)
-        prior_lows.append(bar.low)
+        recent_lows.append(bar.low)
         account.mark_close(bar)
     return account
 

@@ -26,7 +26,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def verify_account(strategy, symbol, bars, fills, valuations, atrs):
+def verify_account(strategy, symbol, bars, fills, valuations, atrs, *, period="training"):
     cash, shares, fees = START_CASH, 0, Decimal(0)
     fills_by_day = defaultdict(list)
     for fill in fills:
@@ -61,7 +61,7 @@ def verify_account(strategy, symbol, bars, fills, valuations, atrs):
         actual = tuple(Decimal(valuation[k]) for k in ("cash", "position_value", "equity"))
         require(cash >= 0 and actual == (cash, value, cash + value), f"{context}: valuation")
         previous_day = day
-    require(not fills_by_day, f"{strategy} {symbol}: fills outside training calendar")
+    require(not fills_by_day, f"{strategy} {symbol}: fills outside {period} calendar")
     return fees
 
 
