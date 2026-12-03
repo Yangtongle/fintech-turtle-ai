@@ -48,16 +48,21 @@ def index_rows(rows, name, errors):
 
 
 def match_scores(candidates, scores):
+    training_candidates = (row for row in candidates if in_training_period(row["signal_date"]))
+    return match_period_scores(training_candidates, scores, period="training")
+
+
+def match_period_scores(candidates, scores, *, period):
+    """Match a caller-selected set of candidates against the entire score table."""
     problems = []
-    events, duplicate_events = index_rows((r for r in candidates if in_training_period(r["signal_date"])),
-                                          "candidate", problems)
+    events, duplicate_events = index_rows(candidates, "candidate", problems)
     scored, duplicate_scores = index_rows(scores, "score", problems)
     missing = events.keys() - scored.keys()
     extra = scored.keys() - events.keys()
     for key in sorted(missing):
         problems.append(f"{key}: missing score")
     for key in sorted(extra):
-        problems.append(f"{key}: score without training candidate")
+        problems.append(f"{key}: score without {period} candidate")
 
     atr = {symbol: {} for symbol in INPUT_HASHES}
     probabilities = {symbol: {} for symbol in INPUT_HASHES}

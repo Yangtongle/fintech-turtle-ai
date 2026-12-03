@@ -7,3 +7,5 @@
 /data/backtests/t09-training/*.csv text eol=lf
 /data/backtests/t11-training/*.csv text eol=lf
 /data/backtests/t11-training/summary.json text eol=lf
+/data/backtests/t13-sealed/**/*.csv text eol=lf
+/data/backtests/t13-sealed/**/summary.json text eol=lf
