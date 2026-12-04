@@ -2,6 +2,7 @@
 import argparse
 import csv
 import hashlib
+import json
 from collections import Counter, defaultdict
 from datetime import date
 from decimal import Decimal
@@ -266,6 +267,115 @@ def plot_case(output, gld, trades, candidates, low):
     plt.close(fig)
 
 
+def plot_funnel(output, counts, low, summary):
+    groups = ("SPY", "GLD", "合计")
+    by_symbol = Counter(row["symbol"] for row in low)
+    for symbol in SYMBOLS:
+        archived = summary["by_symbol"][symbol]
+        require((counts[symbol, "1"], counts[symbol, "0"], by_symbol[symbol], 0)
+                == (archived["accepted"], archived["rejected"], archived["ai_held_low_score"],
+                    archived["ai_flat_low_score"]), f"{symbol}: candidate totals differ from archive")
+    passed = [counts[symbol, "1"] for symbol in SYMBOLS]
+    rejected = [counts[symbol, "0"] for symbol in SYMBOLS]
+    for values in (passed, rejected):
+        values.append(sum(values))
+    fig, axis = plt.subplots(figsize=(11, 5.65))
+    fig.subplots_adjust(left=.13, right=.96, top=.70, bottom=.21)
+    fig.text(.13, .92, "封存候选处理漏斗", fontsize=23, weight="bold")
+    fig.text(.13, .851, "262 条候选 → 216 条达到阈值，46 条低分 → 全部已有持仓 → 0 条空仓拒绝",
+             color="#52637d", fontsize=12)
+    levels = range(len(groups))
+    axis.barh(levels, passed, height=.46, color="#08766d", label="达到 0.50")
+    axis.barh(levels, rejected, height=.46, left=passed, color="#ac500d", label="低分且已持仓")
+    axis.set_yticks(list(levels), groups)
+    axis.invert_yaxis()
+    axis.set_xlim(0, 310)
+    axis.set_xlabel("候选条数")
+    for i, (ok, low_count) in enumerate(zip(passed, rejected)):
+        axis.text(ok / 2, i, str(ok), ha="center", va="center", color="white", weight="bold")
+        axis.text(ok + low_count + 3, i, f"{ok + low_count} 条（低分 {low_count}）",
+                  va="center", fontsize=10, color="#334966")
+    style_axis(axis)
+    axis.grid(False, axis="y")
+    axis.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 1.035), ncols=2)
+    fig.text(.13, .075, "SPY、GLD 的空仓低分拒绝均为 0。通过阈值的候选仍需满足空仓等下单条件。",
+             color="#52637d", fontsize=11)
+    fig.savefig(output / "t15-candidate-funnel.png", dpi=175)
+    plt.close(fig)
+
+
+def plot_gap_stop(output, gld, trades, candidates):
+    buy, sell = [fill for fill in trades if fill["symbol"] == "GLD" and fill["signal_date"] == "2022-01-19"]
+    signal = candidates["GLD", buy["signal_date"]]
+    stop = D(buy["fill_price"]) - 2 * D(signal["atr_20"])
+    require(stop == D("169.2216898184") and buy["quantity"] == sell["quantity"] == "80"
+            and sell["reason"] == "gap_stop" and D(sell["fill_price"]) <= stop, "Unexpected GLD gap-stop record")
+    window = [row for row in gld if "2022-01-14" <= row["date"] <= "2022-01-28"]
+    date_index = {row["date"]: i for i, row in enumerate(window)}
+    x = list(range(len(window)))
+    entry, exit_day = date_index[buy["fill_date"]], date_index[sell["fill_date"]]
+    fig, axis = plt.subplots(figsize=(11, 5.65))
+    fig.subplots_adjust(left=.09, right=.96, top=.76, bottom=.17)
+    fig.text(.09, .92, "GLD 突破入场后跳空止损", fontsize=22, weight="bold")
+    fig.text(.09, .856, "2022 年 1 月｜两组均买入并卖出 80 份", color="#52637d")
+    axis.axvspan(entry, exit_day, color="#dbeee9", alpha=.64, linewidth=0)
+    axis.vlines(x, [float(r["low"]) for r in window], [float(r["high"]) for r in window],
+                color="#9bb0c2", linewidth=1.4, label="日内高低区间")
+    axis.plot(x, [float(r["close"]) for r in window], color="#1c415d", marker=".", linewidth=2,
+              label="日收盘价")
+    axis.hlines(float(stop), entry, exit_day, color="#a2474b", linewidth=1.45, linestyle="--",
+                label="初始止损 169.2217")
+    points = [
+        (date_index[signal["signal_date"]], signal["close"], "01-19 突破收盘 172.08\n评分 0.6155",
+         (-64, 34), "D", "#2b607d"),
+        (entry, buy["fill_price"], "01-20 开盘买入 172.31", (10, 29), "^", "#08766d"),
+        (exit_day, sell["fill_price"], "01-27 开盘跌破止损\n以 168.02 卖出", (-117, 70), "v", "#a2474b"),
+    ]
+    for pos, price, label, offset, marker, color in points:
+        point = (pos, float(price))
+        axis.scatter(*point, color=color, marker=marker, s=50, zorder=4)
+        axis.annotate(label, point, xytext=offset, textcoords="offset points", color=color, fontsize=10,
+                      arrowprops={"arrowstyle": "-", "color": color, "linewidth": .8}, zorder=5)
+    axis.set_xticks(x, [row["date"][5:] for row in window])
+    axis.set_ylabel("复权价格（美元）")
+    axis.set_ylim(166, 176.3)
+    axis.legend(frameon=False, loc="upper right", bbox_to_anchor=(1, 1.16), ncols=3, fontsize=10)
+    style_axis(axis)
+    fig.text(.09, .055, "浅绿色为持仓区间。开盘跳过止损价时按实际开盘价模拟成交。",
+             fontsize=11, color="#52637d")
+    fig.savefig(output / "t15-gld-gap-stop.png", dpi=175)
+    plt.close(fig)
+
+
+def plot_diagnostics(output, low):
+    observed = sorted((row for row in low if row["diagnostic_status"] == "observed"),
+                      key=lambda row: row["net_return_pct"])
+    missing = len(low) - len(observed)
+    positive = sum(row["net_return_pct"] > 0 for row in observed)
+    negative = sum(row["net_return_pct"] < 0 for row in observed)
+    fig, axis = plt.subplots(figsize=(11, 5.65))
+    fig.subplots_adjust(left=.095, right=.96, top=.78, bottom=.18)
+    fig.text(.095, .92, "低分候选的十日收益｜事后诊断", fontsize=22, weight="bold")
+    fig.text(.095, .856, f"{len(low)} 条低分｜{len(observed)} 条可观测：{positive} 正、{negative} 负｜{missing} 条窗口不足",
+             color="#52637d")
+    colors = {"SPY": "#ac500d", "GLD": "#08766d"}
+    for symbol in SYMBOLS:
+        points = [(i, float(row["net_return_pct"])) for i, row in enumerate(observed, start=1)
+                  if row["symbol"] == symbol]
+        axis.scatter(*zip(*points), s=43, marker="D" if symbol == "SPY" else "o",
+                     label=symbol, color=colors[symbol], zorder=3)
+    axis.axhline(0, color="#70859b", linewidth=1.0, linestyle="--")
+    axis.set_xlim(.2, len(observed) + .8)
+    axis.set_xlabel("可观测候选（按十日收益从低到高排列）")
+    axis.set_ylabel("扣费十日收益（%）")
+    axis.legend(frameon=False, ncols=2, loc="upper left")
+    style_axis(axis)
+    fig.text(.095, .055, "假设次日开盘买入、第十日收盘卖出。低分候选当日均已持仓，这些收益来自事后计算。",
+             color="#52637d", fontsize=11)
+    fig.savefig(output / "t15-ten-day-diagnostic.png", dpi=175)
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo-root", type=Path, default=Path.cwd())
@@ -288,6 +398,10 @@ def main():
     setup_plotting(args.font)
     plot_performance(output, days, series)
     plot_case(output, market["GLD"], trades, candidates, low)
+    summary = json.loads((root / ARCHIVE / "summary.json").read_text(encoding="utf-8"))
+    plot_funnel(output, counts, low, summary)
+    plot_gap_stop(output, market["GLD"], trades, candidates)
+    plot_diagnostics(output, low)
     for name, metrics_row in metrics.items():
         print(name, metrics_row)
     print("Score counts:", dict(counts))
