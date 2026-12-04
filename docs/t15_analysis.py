@@ -27,15 +27,15 @@ ARCHIVE = Path("data/backtests/t13-sealed/first-run")
 MARKET = Path("data/market/t06-20261130")
 CANDIDATES = Path("data/signals/t06-20261130/T07_candidates.csv")
 HASHES = {
-    "scores.csv": "4f33e6ff6a07f958c49eb8765f19958e2b7826623e5eefda4eb5f8a3614b5244",
-    "decisions.csv": "d00f144a70542f001f856530222b97bb71b16e3750f0dfb117484e13c0f32061",
-    "trades.csv": "f6ba76e0cdee5c02f02fc3d368f90d9125eb0dabf98d37be00ee8f7bb06e395a",
-    "daily_valuation.csv": "b1528289d5893069e984fc03244fb489db9a2c4db7cabd9c833c0e3df29c72ca",
-    "metrics.csv": "d0589b6d206c980fbbfbee6a194c14a81f3f9e8e3c2bdbe03f19852fd648a2f5",
-    "summary.json": "2df6d265ba9861b13aec3169eeb881cad171459ab20cdf95c799e43f4176885c",
-    str(MARKET / "SPY_2010_2025.csv"): "1b36e7147c3bc087e785516ced7d868a21e9578910ab543fd03136d99bdb0c19",
-    str(MARKET / "GLD_2010_2025.csv"): "a8abba7c90dce76c7cbfb864931e87fb72e8474c852b2e9601ab0aac62628703",
-    str(CANDIDATES): "e94f3ffda3be500a2fdaf081f69011deabc864ae57451a5c66a053ad2f9e57d7",
+    ARCHIVE / "scores.csv": "4f33e6ff6a07f958c49eb8765f19958e2b7826623e5eefda4eb5f8a3614b5244",
+    ARCHIVE / "decisions.csv": "d00f144a70542f001f856530222b97bb71b16e3750f0dfb117484e13c0f32061",
+    ARCHIVE / "trades.csv": "f6ba76e0cdee5c02f02fc3d368f90d9125eb0dabf98d37be00ee8f7bb06e395a",
+    ARCHIVE / "daily_valuation.csv": "b1528289d5893069e984fc03244fb489db9a2c4db7cabd9c833c0e3df29c72ca",
+    ARCHIVE / "metrics.csv": "d0589b6d206c980fbbfbee6a194c14a81f3f9e8e3c2bdbe03f19852fd648a2f5",
+    ARCHIVE / "summary.json": "2df6d265ba9861b13aec3169eeb881cad171459ab20cdf95c799e43f4176885c",
+    MARKET / "SPY_2010_2025.csv": "1b36e7147c3bc087e785516ced7d868a21e9578910ab543fd03136d99bdb0c19",
+    MARKET / "GLD_2010_2025.csv": "a8abba7c90dce76c7cbfb864931e87fb72e8474c852b2e9601ab0aac62628703",
+    CANDIDATES: "e94f3ffda3be500a2fdaf081f69011deabc864ae57451a5c66a053ad2f9e57d7",
 }
 COLORS = {
     "buy_hold": ("#52637d", "-", "买入持有"),
@@ -383,8 +383,8 @@ def main():
     parser.add_argument("--font", help="Path to a Chinese TTF/TTC/OTF font")
     args = parser.parse_args()
     root, output = args.repo_root, args.output_dir
-    for name, expected in HASHES.items():
-        path = root / (name if "/" in name else ARCHIVE / name)
+    for relative_path, expected in HASHES.items():
+        path = root / relative_path
         require(hashlib.sha256(path.read_bytes()).hexdigest() == expected, f"Archive or input changed: {path}")
     market = {symbol: read_csv(root / MARKET / f"{symbol}_2010_2025.csv") for symbol in SYMBOLS}
     candidates = indexed(read_csv(root / CANDIDATES), ("symbol", "signal_date"))
