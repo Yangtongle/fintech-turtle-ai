@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, Arial, sans-serif" data-pptx-page-role="content">
+  <rect id="qa-background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+
+  <g id="qa-header" data-pptx-bounds="64 44 1080 114">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="22" fill="#0F7C86">BACKUP / Q&amp;A</text>
+    <text x="64" y="136" font-family="SimSun, Cambria, serif" font-size="56" font-weight="bold" fill="#142B43">Rejection Works in Control</text>
+  </g>
+
+  <g id="qa-control" data-pptx-bounds="64 164 400 468">
+    <text x="64" y="198" font-family="Consolas, monospace" font-size="22" fill="#5D6670">T08 SYNTHETIC CONTROL</text>
+    <line x1="64" y1="218" x2="464" y2="218" stroke="#142B43" stroke-width="3"/>
+    <text x="64" y="264" font-size="30" font-weight="bold" fill="#142B43">Flat · breakout · ATR=2</text>
+    <text x="64" y="310" font-size="30" fill="#1F2933">Probability 0.54 → accept</text>
+    <text x="92" y="350" font-size="22" fill="#5D6670">62 shares · buy 101 · stop 95</text>
+    <line x1="64" y1="378" x2="464" y2="378" stroke="#C8D0D4" stroke-width="1"/>
+    <text x="64" y="426" font-size="30" fill="#1F2933">Probability 0.49 → reject</text>
+    <text x="92" y="466" font-size="22" fill="#5D6670">0 fills · equity remains 50,000</text>
+    <text x="64" y="530" font-size="22" font-weight="bold" fill="#0F7C86">Threshold can block an order</text>
+    <text x="64" y="582" font-size="22" fill="#5D6670">Real path never had flat + low</text>
+  </g>
+
+  <g id="qa-real-case" data-pptx-bounds="488 164 728 468">
+    <image href="../images/en-t15-gld-case.png" x="488" y="170" width="700" height="359"
+           preserveAspectRatio="xMidYMid meet"/>
+    <text x="488" y="558" font-size="22" font-weight="bold" fill="#142B43">Real GLD: 79 shares already held</text>
+    <text x="488" y="600" font-size="22" fill="#5D6670">2022-03-04: p=0.4760; no new orders.</text>
+  </g>
+
+  <g id="qa-footer" data-pptx-bounds="64 650 1152 42">
+    <text x="64" y="674" font-size="18" fill="#5D6670">Q&amp;A: threshold / leakage / post-hoc tuning / buy-and-hold comparison</text>
+    <text x="1216" y="674" font-family="Consolas, monospace" font-size="18" fill="#5D6670" text-anchor="end">11</text>
+  </g>
+</svg>

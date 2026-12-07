@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, Arial, sans-serif" data-pptx-page-role="content">
+  <rect id="metrics-background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+
+  <g id="metrics-header" data-pptx-bounds="64 44 1080 114">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="22" fill="#0F7C86">BACKUP / REPLAY EVIDENCE</text>
+    <text x="64" y="136" font-family="SimSun, Cambria, serif" font-size="56" font-weight="bold" fill="#142B43">Evidence Can Be Replayed</text>
+  </g>
+
+  <g id="metric-table" data-pptx-bounds="64 164 1152 360" data-pptx-replace-with="table" data-pptx-fallback-sha256="3493954fa71ddedb60e5eaf8633b63f9dfcf0a9da635b5b74036a2f62a98e97d">
+    <metadata type="application/json">
+{
+  "schema": "ppt-master.semantic-table.v2",
+  "x": 64,
+  "y": 164,
+  "width": 1152,
+  "height": 360,
+  "name": "metric-table",
+  "columns": ["Strategy", "Ending equity", "Cumulative return", "Max drawdown", "Capital use", "Buys / sells", "Fees"],
+  "rows": [
+    ["Buy and hold", "192,482.29", "92.4823%", "18.0863%", "99.5909%", "2 / 0", "99.44"],
+    ["Rule only", "105,127.53", "5.1275%", "2.0605%", "10.1983%", "45 / 43", "968.18"],
+    ["Rule + AI", "105,127.53", "5.1275%", "2.0605%", "10.1983%", "45 / 43", "968.18"],
+    ["AI − Rule", "0.00", "0.0000 pp", "0.0000 pp", "0.0000 pp", "0 / 0", "0.00"]
+  ],
+  "column_widths": [1.3, 1.1, 1.0, 1.0, 1.0, 0.9, 0.9],
+  "row_heights": [0.75, 1, 1, 1, 0.8],
+  "header_rows": 1,
+  "style": {
+    "font_family": "Microsoft YaHei, Arial, sans-serif",
+    "font_size": 22,
+    "header_font_size": 21,
+    "band_row": false,
+    "header_fill": "#142B43",
+    "header_text": "#F7F5EF",
+    "body_fill": "#F7F5EF",
+    "body_text": "#1F2933",
+    "border_color": "#C8D0D4",
+    "border_width": 1,
+    "padding": 8,
+    "valign": "middle"
+  }
+}
+    </metadata>
+
+    <rect x="64" y="164" width="1152" height="62" fill="#142B43"/>
+    <g font-size="21" font-weight="bold" fill="#F7F5EF" text-anchor="middle">
+      <text x="141" y="202">Strategy</text>
+      <text x="335" y="202">Ending equity</text>
+      <text x="525" y="202">Cumulative return</text>
+      <text x="704" y="202">Max drawdown</text>
+      <text x="883" y="202">Capital use</text>
+      <text x="1050" y="202">Buys / sells</text>
+      <text x="1171" y="202">Fees</text>
+    </g>
+    <line x1="64" y1="226" x2="1216" y2="226" stroke="#C8D0D4" stroke-width="1"/>
+    <line x1="64" y1="300" x2="1216" y2="300" stroke="#C8D0D4" stroke-width="1"/>
+    <line x1="64" y1="374" x2="1216" y2="374" stroke="#C8D0D4" stroke-width="1"/>
+    <line x1="64" y1="448" x2="1216" y2="448" stroke="#C8D0D4" stroke-width="1"/>
+    <line x1="64" y1="510" x2="1216" y2="510" stroke="#C8D0D4" stroke-width="1"/>
+    <line x1="218" y1="226" x2="218" y2="524" stroke="#C8D0D4" stroke-width="1"/>
+    <line x1="432" y1="226" x2="432" y2="524" stroke="#C8D0D4" stroke-width="1"/>
+    <line x1="616" y1="226" x2="616" y2="524" stroke="#C8D0D4" stroke-width="1"/>
+    <line x1="792" y1="226" x2="792" y2="524" stroke="#C8D0D4" stroke-width="1"/>
+    <line x1="970" y1="226" x2="970" y2="524" stroke="#C8D0D4" stroke-width="1"/>
+    <line x1="1114" y1="226" x2="1114" y2="524" stroke="#C8D0D4" stroke-width="1"/>
+
+    <g font-size="22" fill="#1F2933">
+      <text x="84" y="270" font-weight="bold" fill="#142B43">Buy and hold</text>
+      <text x="416" y="270" font-family="Consolas, monospace" text-anchor="end">192,482.29</text>
+      <text x="600" y="270" font-family="Consolas, monospace" text-anchor="end">92.4823%</text>
+      <text x="776" y="270" font-family="Consolas, monospace" text-anchor="end">18.0863%</text>
+      <text x="954" y="270" font-family="Consolas, monospace" text-anchor="end">99.5909%</text>
+      <text x="1098" y="270" font-family="Consolas, monospace" text-anchor="end">2 / 0</text>
+      <text x="1196" y="270" font-family="Consolas, monospace" text-anchor="end">99.44</text>
+
+      <text x="84" y="344" font-weight="bold" fill="#142B43">Rule only</text>
+      <text x="416" y="344" font-family="Consolas, monospace" text-anchor="end">105,127.53</text>
+      <text x="600" y="344" font-family="Consolas, monospace" text-anchor="end">5.1275%</text>
+      <text x="776" y="344" font-family="Consolas, monospace" text-anchor="end">2.0605%</text>
+      <text x="954" y="344" font-family="Consolas, monospace" text-anchor="end">10.1983%</text>
+      <text x="1098" y="344" font-family="Consolas, monospace" text-anchor="end">45 / 43</text>
+      <text x="1196" y="344" font-family="Consolas, monospace" text-anchor="end">968.18</text>
+
+      <text x="84" y="418" font-weight="bold" fill="#0F7C86">Rule + AI</text>
+      <text x="416" y="418" font-family="Consolas, monospace" text-anchor="end">105,127.53</text>
+      <text x="600" y="418" font-family="Consolas, monospace" text-anchor="end">5.1275%</text>
+      <text x="776" y="418" font-family="Consolas, monospace" text-anchor="end">2.0605%</text>
+      <text x="954" y="418" font-family="Consolas, monospace" text-anchor="end">10.1983%</text>
+      <text x="1098" y="418" font-family="Consolas, monospace" text-anchor="end">45 / 43</text>
+      <text x="1196" y="418" font-family="Consolas, monospace" text-anchor="end">968.18</text>
+
+      <text x="84" y="482" font-weight="bold" fill="#D48A2C">AI − Rule</text>
+      <text x="416" y="482" font-family="Consolas, monospace" text-anchor="end">0.00</text>
+      <text x="600" y="482" font-family="Consolas, monospace" text-anchor="end">0.0000 pp</text>
+      <text x="776" y="482" font-family="Consolas, monospace" text-anchor="end">0.0000 pp</text>
+      <text x="954" y="482" font-family="Consolas, monospace" text-anchor="end">0.0000 pp</text>
+      <text x="1098" y="482" font-family="Consolas, monospace" text-anchor="end">0 / 0</text>
+      <text x="1196" y="482" font-family="Consolas, monospace" text-anchor="end">0.00</text>
+    </g>
+    <line x1="64" y1="524" x2="1216" y2="524" stroke="#C8D0D4" stroke-width="1"/>
+  </g>
+
+  <g id="metrics-audit" data-pptx-bounds="64 548 1152 82">
+    <text x="64" y="580" font-family="Consolas, monospace" font-size="22" fill="#0F7C86">Replay: 262 decisions · 178 fills · 6,018 valuations</text>
+    <text x="64" y="614" font-size="22" fill="#5D6670">9 probabilities differ by ≤ 2 × 10⁻¹⁶; no threshold decision changed.</text>
+  </g>
+
+  <g id="metrics-footer" data-pptx-bounds="64 650 1152 42">
+    <text x="64" y="674" font-size="18" fill="#5D6670">Source: T13 metrics.csv · T17 independent replay</text>
+    <text x="1216" y="674" font-family="Consolas, monospace" font-size="18" fill="#5D6670" text-anchor="end">10</text>
+  </g>
+</svg>

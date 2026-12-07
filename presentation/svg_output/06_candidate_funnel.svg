@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, Arial, sans-serif" data-pptx-page-role="content">
+  <rect id="funnel-background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+
+  <g id="funnel-header" data-pptx-bounds="64 44 1080 114">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="22" fill="#0F7C86">05 / WHY ZERO DELTA</text>
+    <text x="64" y="136" font-family="SimSun, Cambria, serif" font-size="56" font-weight="bold" fill="#142B43">AI Rejected Signals, Not Orders</text>
+  </g>
+
+  <g id="funnel-evidence" data-pptx-bounds="64 164 810 478">
+    <image href="../images/en-t15-candidate-funnel.png" x="64" y="170" width="810" height="416"
+           preserveAspectRatio="xMidYMid meet"/>
+    <line x1="64" y1="604" x2="874" y2="604" stroke="#C8D0D4" stroke-width="1"/>
+    <text x="64" y="626" font-size="18" fill="#5D6670">262 candidates split by score status and account position</text>
+  </g>
+
+  <g id="funnel-zero" data-pptx-bounds="902 164 314 464">
+    <text x="902" y="206" font-family="Consolas, monospace" font-size="22" fill="#5D6670">FLAT LOW-SCORE<tspan x="902" dy="24">REJECTIONS</tspan></text>
+    <text x="902" y="304" font-family="SimSun, Cambria, serif" font-size="88" font-weight="bold" fill="#D48A2C">0</text>
+    <text x="1010" y="286" font-size="30" font-weight="bold" fill="#142B43">real orders</text>
+    <text x="902" y="356" font-size="22" fill="#1F2933">Scores change</text>
+    <text x="902" y="392" font-size="30" font-weight="bold" fill="#0F7C86">≠ order changes</text>
+    <line x1="902" y1="422" x2="1216" y2="422" stroke="#C8D0D4" stroke-width="1"/>
+    <text x="902" y="464" font-size="30" fill="#1F2933">SPY: 5 low scores</text>
+    <text x="902" y="500" font-size="30" fill="#1F2933">GLD: 41 low scores</text>
+    <text x="902" y="554" font-size="30" font-weight="bold" fill="#142B43">All 46 were held</text>
+  </g>
+
+  <g id="funnel-footer" data-pptx-bounds="64 650 1152 42">
+    <text x="64" y="674" font-size="18" fill="#5D6670">Source: T15 candidate funnel · T13 decisions.csv</text>
+    <text x="1216" y="674" font-family="Consolas, monospace" font-size="18" fill="#5D6670" text-anchor="end">06</text>
+  </g>
+</svg>

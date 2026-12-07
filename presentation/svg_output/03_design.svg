@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, Arial, sans-serif" data-pptx-page-role="content">
+  <rect id="design-background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+
+  <g id="design-header" data-pptx-bounds="64 44 1080 120">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="22" fill="#0F7C86">02 / EXPERIMENT DESIGN</text>
+    <text x="64" y="136" font-family="SimSun, Cambria, serif" font-size="56" font-weight="bold" fill="#142B43">One Controlled Change</text>
+  </g>
+
+  <g id="design-timeline" data-pptx-bounds="64 164 1152 138">
+    <line x1="88" y1="224" x2="1192" y2="224" stroke="#142B43" stroke-width="3"/>
+    <circle cx="88" cy="224" r="8" fill="#142B43"/>
+    <circle cx="604" cy="224" r="8" fill="#0F7C86"/>
+    <circle cx="1192" cy="224" r="8" fill="#142B43"/>
+    <text x="88" y="198" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#142B43">2010</text>
+    <text x="88" y="266" font-size="30" font-weight="bold" fill="#142B43">Train and fit</text>
+    <text x="604" y="198" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#0F7C86">2022</text>
+    <text x="604" y="266" font-size="30" font-weight="bold" fill="#0F7C86">Sealed test begins</text>
+    <text x="1192" y="198" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#142B43" text-anchor="end">2025</text>
+    <text x="1192" y="266" font-size="30" font-weight="bold" fill="#142B43" text-anchor="end">Final valuation</text>
+  </g>
+
+  <g id="design-strategies" data-pptx-bounds="64 322 1152 270">
+    <line x1="64" y1="322" x2="1216" y2="322" stroke="#142B43" stroke-width="4"/>
+    <line x1="436" y1="346" x2="436" y2="570" stroke="#C8D0D4" stroke-width="1"/>
+    <line x1="820" y1="346" x2="820" y2="570" stroke="#C8D0D4" stroke-width="1"/>
+
+    <text x="64" y="372" font-family="Consolas, monospace" font-size="22" fill="#5D6670">MARKET REFERENCE</text>
+    <text x="64" y="426" font-size="34" font-weight="bold" fill="#142B43">Buy and hold</text>
+    <text x="64" y="476" font-size="30" fill="#1F2933">Equal weight at start</text>
+    <text x="64" y="520" font-size="30" fill="#1F2933">Hold to period end</text>
+
+    <text x="468" y="372" font-family="Consolas, monospace" font-size="22" fill="#5D6670">STRATEGY BASELINE</text>
+    <text x="468" y="426" font-size="34" font-weight="bold" fill="#142B43">Rule only</text>
+    <text x="468" y="476" font-size="30" fill="#1F2933">Breakout permits entry<tspan x="468" dy="44">ATR sizing and stops</tspan></text>
+
+    <text x="852" y="372" font-family="Consolas, monospace" font-size="22" fill="#0F7C86">ONLY INTERVENTION</text>
+    <text x="852" y="426" font-size="34" font-weight="bold" fill="#0F7C86">Rule + AI</text>
+    <text x="852" y="476" font-size="30" fill="#1F2933">Score new entries<tspan x="852" dy="44">accept if p ≥ 0.50</tspan></text>
+  </g>
+
+  <g id="design-shared-rules" data-pptx-bounds="64 596 1152 40">
+    <text x="64" y="626" font-family="Consolas, monospace" font-size="22" fill="#5D6670">Shared setup: SPY + GLD | USD 50k each | 0.10% per side | close signal, next-open fill</text>
+  </g>
+
+  <g id="design-footer" data-pptx-bounds="64 646 1152 42">
+    <text x="64" y="670" font-size="18" fill="#5D6670">Source: experiment design · T12 frozen setup</text>
+    <text x="1216" y="670" font-family="Consolas, monospace" font-size="18" fill="#5D6670" text-anchor="end">03</text>
+  </g>
+</svg>

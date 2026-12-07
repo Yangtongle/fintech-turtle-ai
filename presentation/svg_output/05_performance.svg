@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, Arial, sans-serif" data-pptx-page-role="content">
+  <rect id="performance-background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+
+  <g id="performance-header" data-pptx-bounds="64 44 1080 114">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="22" fill="#0F7C86">04 / THREE RESULTS</text>
+    <text x="64" y="136" font-family="SimSun, Cambria, serif" font-size="56" font-weight="bold" fill="#142B43">Lower Return, Lower Exposure</text>
+  </g>
+
+  <g id="performance-chart" data-pptx-bounds="64 160 700 492">
+    <image href="../images/en-t15-performance.png" x="64" y="160" width="686" height="452"
+           preserveAspectRatio="xMidYMid meet"/>
+    <line x1="64" y1="616" x2="750" y2="616" stroke="#C8D0D4" stroke-width="1"/>
+    <text x="64" y="642" font-size="18" fill="#5D6670">T15 verified: net value and drawdown; Rule and Rule + AI overlap every day</text>
+  </g>
+
+  <g id="performance-rail" data-pptx-bounds="782 160 434 490">
+    <text x="782" y="190" font-family="Consolas, monospace" font-size="22" fill="#5D6670">USD 100,000 STARTING EQUITY</text>
+    <line x1="782" y1="210" x2="1216" y2="210" stroke="#142B43" stroke-width="3"/>
+
+    <text x="782" y="258" font-size="30" font-weight="bold" fill="#142B43">Buy and hold</text>
+    <text x="1216" y="258" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#142B43" text-anchor="end">+92.4823%</text>
+    <text x="782" y="292" font-size="30" fill="#1F2933">Max drawdown 18.0863%</text>
+    <text x="782" y="326" font-size="30" fill="#1F2933">Capital use 99.5909%</text>
+
+    <line x1="782" y1="352" x2="1216" y2="352" stroke="#C8D0D4" stroke-width="1"/>
+    <text x="782" y="400" font-size="30" font-weight="bold" fill="#142B43">Rule only</text>
+    <text x="1216" y="400" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#142B43" text-anchor="end">+5.1275%</text>
+    <text x="782" y="434" font-size="30" fill="#1F2933">Max drawdown 2.0605%<tspan x="782" dy="34">Capital use 10.1983%</tspan></text>
+
+    <line x1="782" y1="494" x2="1216" y2="494" stroke="#C8D0D4" stroke-width="1"/>
+    <text x="782" y="542" font-size="30" font-weight="bold" fill="#0F7C86">Rule + AI</text>
+    <text x="1216" y="542" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#0F7C86" text-anchor="end">IDENTICAL</text>
+    <text x="782" y="576" font-size="30" fill="#1F2933">Difference: 0 / 0 / 0</text>
+    <text x="782" y="620" font-size="30" font-weight="bold" fill="#D48A2C">Rules cut risk, not AI</text>
+  </g>
+
+  <g id="performance-footer" data-pptx-bounds="64 654 1152 42">
+    <text x="64" y="678" font-size="18" fill="#5D6670">Source: T15 sealed performance audit · 1,003 trading days</text>
+    <text x="1216" y="678" font-family="Consolas, monospace" font-size="18" fill="#5D6670" text-anchor="end">05</text>
+  </g>
+</svg>

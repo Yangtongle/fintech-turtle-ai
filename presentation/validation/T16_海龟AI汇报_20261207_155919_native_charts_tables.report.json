@@ -1,0 +1,301 @@
+{
+  "schema": "ppt-master.pptx-postflight-report.v1",
+  "status": "passed-with-warnings",
+  "output": {
+    "path": "D:\\ProgramWork\\Labrepo\\金融科技与人工智能\\fintech-turtle-ai\\presentation\\T16_海龟AI汇报_20261207\\exports\\T16_海龟AI汇报_20261207_155919_native_charts_tables.pptx",
+    "bytes": 822251
+  },
+  "source": {
+    "svg_slide_count": 11,
+    "layout_definition_count": 0,
+    "fingerprint": {
+      "algorithm": "sha256",
+      "digest": "80a8da81385f72394d2aa8e4d38fe569d8f1ebc4422be0a7872f09d207387ccf",
+      "file_count": 11,
+      "files": [
+        {
+          "file": "01_cover.svg",
+          "sha256": "95eadfabb2849d2491e3c72f3a6046b074e659e4cc3335d98ad17dfac5ef0f46"
+        },
+        {
+          "file": "02_zero_delta.svg",
+          "sha256": "66812a493f7e1f157048f293dfd7bedbe91c3149cd5454ef7849f7e882d6c6d3"
+        },
+        {
+          "file": "03_design.svg",
+          "sha256": "3d6cd01d4b2eb34d65bb776fce80b0764f2b3a0540720878256c5b65a228d77a"
+        },
+        {
+          "file": "04_rule_model.svg",
+          "sha256": "c048805e348c8e34ad1cfa12c6a179dbd80b073b515c813968767c6503819539"
+        },
+        {
+          "file": "05_performance.svg",
+          "sha256": "f683e6495dd3ac507ea288d1e202de0ac3c60ae184f8bc8f84a69eb46f1ebcfd"
+        },
+        {
+          "file": "06_candidate_funnel.svg",
+          "sha256": "fb749e135396c552a8484f7547d5d2fc3bd412c4b0f6232aa8de6a2ab82e672b"
+        },
+        {
+          "file": "07_gld_trade.svg",
+          "sha256": "be86a3d76800b6cc65b6af5dbf2725d32a1b1d123444657af14bdaa74ec7514b"
+        },
+        {
+          "file": "08_diagnostic.svg",
+          "sha256": "4a3d446d69541f1cf440ec324d08371ed7a69636b6fe26928df551120546b570"
+        },
+        {
+          "file": "09_conclusion.svg",
+          "sha256": "0d4649cac4ab25d54b8dc2715df1fefcf2c8d2abc5267ff83b027c1a0be2f0e1"
+        },
+        {
+          "file": "10_metrics_table.svg",
+          "sha256": "8053231b46e9bec87ea646b01e18643214f35f9ab8c350d0f27ccd6794483fb1"
+        },
+        {
+          "file": "11_qa_control.svg",
+          "sha256": "f3e3ac49f2e27081febf725a585b897dbccaab738fc7a79f94ad20dbe5370d56"
+        }
+      ]
+    },
+    "authoring_roundtrip": null
+  },
+  "package": {
+    "zip_integrity": "passed",
+    "corrupt_member": null,
+    "slides": 11,
+    "notes": 11,
+    "masters": 1,
+    "layouts": 1
+  },
+  "checks": {
+    "zip_integrity": "passed",
+    "slide_count": "passed",
+    "internal_relationships": "enforced-at-build",
+    "structured_package": "not-applicable",
+    "transitions": "enforced-at-build",
+    "animations": "enforced-at-build",
+    "project_svg_contract": "enforced-at-build",
+    "compatibility_normalization": "not-applicable",
+    "authoring_roundtrip": "not-applicable",
+    "quality_gate": "passed",
+    "quality_warnings": "warning",
+    "template_tokens": "passed",
+    "external_images": "passed",
+    "font_portability": "passed"
+  },
+  "quality": {
+    "status": "loaded",
+    "path": "D:\\ProgramWork\\Labrepo\\金融科技与人工智能\\fintech-turtle-ai\\presentation\\T16_海龟AI汇报_20261207\\validation\\svg_quality_report.json",
+    "schema": "ppt-master.svg-quality-report.v1",
+    "stage": "final",
+    "source_match": "passed",
+    "source_fingerprint": {
+      "algorithm": "sha256",
+      "digest": "80a8da81385f72394d2aa8e4d38fe569d8f1ebc4422be0a7872f09d207387ccf",
+      "file_count": 11,
+      "files": [
+        {
+          "file": "01_cover.svg",
+          "sha256": "95eadfabb2849d2491e3c72f3a6046b074e659e4cc3335d98ad17dfac5ef0f46"
+        },
+        {
+          "file": "02_zero_delta.svg",
+          "sha256": "66812a493f7e1f157048f293dfd7bedbe91c3149cd5454ef7849f7e882d6c6d3"
+        },
+        {
+          "file": "03_design.svg",
+          "sha256": "3d6cd01d4b2eb34d65bb776fce80b0764f2b3a0540720878256c5b65a228d77a"
+        },
+        {
+          "file": "04_rule_model.svg",
+          "sha256": "c048805e348c8e34ad1cfa12c6a179dbd80b073b515c813968767c6503819539"
+        },
+        {
+          "file": "05_performance.svg",
+          "sha256": "f683e6495dd3ac507ea288d1e202de0ac3c60ae184f8bc8f84a69eb46f1ebcfd"
+        },
+        {
+          "file": "06_candidate_funnel.svg",
+          "sha256": "fb749e135396c552a8484f7547d5d2fc3bd412c4b0f6232aa8de6a2ab82e672b"
+        },
+        {
+          "file": "07_gld_trade.svg",
+          "sha256": "be86a3d76800b6cc65b6af5dbf2725d32a1b1d123444657af14bdaa74ec7514b"
+        },
+        {
+          "file": "08_diagnostic.svg",
+          "sha256": "4a3d446d69541f1cf440ec324d08371ed7a69636b6fe26928df551120546b570"
+        },
+        {
+          "file": "09_conclusion.svg",
+          "sha256": "0d4649cac4ab25d54b8dc2715df1fefcf2c8d2abc5267ff83b027c1a0be2f0e1"
+        },
+        {
+          "file": "10_metrics_table.svg",
+          "sha256": "8053231b46e9bec87ea646b01e18643214f35f9ab8c350d0f27ccd6794483fb1"
+        },
+        {
+          "file": "11_qa_control.svg",
+          "sha256": "f3e3ac49f2e27081febf725a585b897dbccaab738fc7a79f94ad20dbe5370d56"
+        }
+      ]
+    },
+    "summary": {
+      "total": 11,
+      "passed": 0,
+      "warnings": 11,
+      "errors": 0
+    },
+    "categories": {
+      "blocking": {
+        "count": 0,
+        "issues": []
+      },
+      "introduced": {
+        "count": 19,
+        "issues": [
+          {
+            "file": "01_cover.svg",
+            "message": "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"cover-title\"> x=64.0, y=252.0..344.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+          },
+          {
+            "file": "02_zero_delta.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): result-footer:fill None -> '#5D6670'; result-footer:font-size None -> '18'; text[28]:fill '#5D6670' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "03_design.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): design-footer:fill None -> '#5D6670'; design-footer:font-size None -> '18'; text[36]:fill '#5D6670' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "03_design.svg",
+            "message": "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"design-strategies\"> x=64.0, y=476.0..520.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+          },
+          {
+            "file": "04_rule_model.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): rule-footer:fill None -> '#5D6670'; rule-footer:font-size None -> '18'; text[40]:fill '#5D6670' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "05_performance.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): performance-footer:fill None -> '#5D6670'; performance-footer:font-size None -> '18'; text[28]:fill '#5D6670' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "05_performance.svg",
+            "message": "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"performance-rail\"> x=782.0, y=292.0..326.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+          },
+          {
+            "file": "06_candidate_funnel.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): funnel-footer:fill None -> '#5D6670'; funnel-footer:font-size None -> '18'; text[22]:fill '#5D6670' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "06_candidate_funnel.svg",
+            "message": "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"funnel-zero\"> x=902.0, y=464.0..500.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+          },
+          {
+            "file": "07_gld_trade.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): trade-footer:fill None -> '#5D6670'; trade-footer:font-size None -> '18'; text[28]:fill '#5D6670' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "07_gld_trade.svg",
+            "message": "<text> (x=64, y=136; text='Model Approves; Stop…') exceeds <g id=\"trade-header\"> data-pptx-bounds on the horizontal axis: content (64.0, 88.4)-(1174.8, 155.6), container (64.0, 44.0)-(1144.0, 158.0), overflow horizontal 2.9%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈41.1 px per Latin char at 56px incl. headroom; ≈26 chars fit in 1080 px"
+          },
+          {
+            "file": "08_diagnostic.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): diagnostic-footer:fill None -> '#5D6670'; diagnostic-footer:font-size None -> '18'; text[22]:fill '#5D6670' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "08_diagnostic.svg",
+            "message": "<text> (x=908, y=198; text='NOT EVIDENCE OF SUCC…') exceeds <g id=\"diagnostic-limits\"> data-pptx-bounds on the horizontal axis: content (908.0, 179.3)-(1219.7, 205.7), container (908.0, 164.0)-(1216.0, 626.0), overflow horizontal 1.2%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈15.6 px per Latin char at 22px incl. headroom; ≈19 chars fit in 308 px"
+          },
+          {
+            "file": "08_diagnostic.svg",
+            "message": "Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id=\"diagnostic-limits\"> x=908.0, y=262.0..304.0, 2 lines; <g id=\"diagnostic-limits\"> x=908.0, y=426.0..494.0, 3 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+          },
+          {
+            "file": "09_conclusion.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): closing-footer:fill None -> '#5D6670'; closing-footer:font-size None -> '18'; text[29]:fill '#5D6670' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "09_conclusion.svg",
+            "message": "<text> (x=86, y=500; text='Market') exceeds <g id=\"closing-chain\"> data-pptx-bounds on the horizontal axis: content (47.2, 481.3)-(124.8, 507.7), container (60.0, 474.0)-(1220.0, 584.0), overflow horizontal 1.1%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈12.9 px per Latin char at 22px incl. headroom; ≈89 chars fit in 1160 px"
+          },
+          {
+            "file": "09_conclusion.svg",
+            "message": "<text> (x=1194, y=500; text='Replay') exceeds <g id=\"closing-chain\"> data-pptx-bounds on the horizontal axis: content (1155.2, 481.3)-(1232.8, 507.7), container (60.0, 474.0)-(1220.0, 584.0), overflow horizontal 1.1%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈12.9 px per Latin char at 22px incl. headroom; ≈89 chars fit in 1160 px"
+          },
+          {
+            "file": "10_metrics_table.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (9 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): metrics-audit:font-size None -> '22'; text[59]:font-size '22' -> None; text[60]:font-size '22' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          },
+          {
+            "file": "11_qa_control.svg",
+            "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): qa-footer:fill None -> '#5D6670'; qa-footer:font-size None -> '18'; text[22]:fill '#5D6670' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          }
+        ]
+      },
+      "inherited": {
+        "count": 0,
+        "issues": []
+      },
+      "source-import": {
+        "count": 0,
+        "summary": {
+          "warning_count": 0,
+          "by_code": {}
+        }
+      }
+    }
+  },
+  "resources": {
+    "unresolved_template_tokens": [],
+    "fonts": {
+      "stacks": [
+        "Consolas, monospace",
+        "Microsoft YaHei, Arial, sans-serif",
+        "SimSun, Cambria, serif"
+      ],
+      "generic_only_stacks": [],
+      "unsafe_exported_faces": []
+    },
+    "images": {
+      "data_uri": 0,
+      "local": 5,
+      "external": 0,
+      "external_references": []
+    }
+  },
+  "export_policy": {
+    "project_svg_contract": "strict",
+    "dangerous_normalization_count": 0
+  },
+  "deck_motion": {
+    "transition": {
+      "effect": "fade",
+      "effect_options": {},
+      "duration": 0.4,
+      "auto_advance": null,
+      "sound": null
+    },
+    "animation": {
+      "effect": "none",
+      "effect_request": null,
+      "duration": 0.4,
+      "stagger": 0.5,
+      "trigger": "after-previous"
+    },
+    "cli_overrides": {
+      "transition": false,
+      "transition_duration": false,
+      "auto_advance": false,
+      "transition_sound": false,
+      "animation": false,
+      "animation_duration": false,
+      "animation_stagger": false,
+      "animation_trigger": false
+    },
+    "narration_timings": false
+  },
+  "backup_path": "D:\\ProgramWork\\Labrepo\\金融科技与人工智能\\fintech-turtle-ai\\presentation\\T16_海龟AI汇报_20261207\\backup\\20261207_155919\\svg_output",
+  "conversion_trace_path": null
+}
