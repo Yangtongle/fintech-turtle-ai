@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, Arial, sans-serif" data-pptx-page-role="content">
+  <rect id="performance-background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+
+  <g id="performance-header" data-pptx-bounds="64 44 1080 114">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="22" fill="#0F7C86">04 / 三组结果</text>
+    <text x="64" y="136" font-family="SimSun, Cambria, serif" font-size="56" font-weight="bold" fill="#142B43">收益更低，风险暴露更小</text>
+  </g>
+
+  <g id="performance-chart" data-pptx-bounds="64 160 700 492">
+    <image href="../images/t15-performance.png" x="64" y="160" width="686" height="452"
+           preserveAspectRatio="xMidYMid meet"/>
+    <line x1="64" y1="616" x2="750" y2="616" stroke="#C8D0D4" stroke-width="1"/>
+    <text x="64" y="642" font-size="18" fill="#5D6670">T15 核验图：三组净值与回撤；绿色与橙色海龟曲线逐日重合</text>
+  </g>
+
+  <g id="performance-rail" data-pptx-bounds="782 160 434 490">
+    <text x="782" y="190" font-family="Consolas, monospace" font-size="22" fill="#5D6670">共同初始资金 100,000 美元</text>
+    <line x1="782" y1="210" x2="1216" y2="210" stroke="#142B43" stroke-width="3"/>
+
+    <text x="782" y="258" font-size="30" font-weight="bold" fill="#142B43">买入持有</text>
+    <text x="1216" y="258" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#142B43" text-anchor="end">+92.4823%</text>
+    <text x="782" y="292" font-size="30" fill="#1F2933">最大回撤 18.0863%</text>
+    <text x="782" y="326" font-size="30" fill="#1F2933">资金占用 99.5909%</text>
+
+    <line x1="782" y1="352" x2="1216" y2="352" stroke="#C8D0D4" stroke-width="1"/>
+    <text x="782" y="400" font-size="30" font-weight="bold" fill="#142B43">纯规则</text>
+    <text x="1216" y="400" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#142B43" text-anchor="end">+5.1275%</text>
+    <text x="782" y="434" font-size="30" fill="#1F2933">最大回撤 2.0605%<tspan x="782" dy="34">资金占用 10.1983%</tspan></text>
+
+    <line x1="782" y1="494" x2="1216" y2="494" stroke="#C8D0D4" stroke-width="1"/>
+    <text x="782" y="542" font-size="30" font-weight="bold" fill="#0F7C86">海龟 + AI</text>
+    <text x="1216" y="542" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#0F7C86" text-anchor="end">完全相同</text>
+    <text x="782" y="576" font-size="30" fill="#1F2933">差异：0 / 0 / 0</text>
+    <text x="782" y="620" font-size="30" font-weight="bold" fill="#D48A2C">低风险来自规则，不来自 AI</text>
+  </g>
+
+  <g id="performance-footer" data-pptx-bounds="64 654 1152 42">
+    <text x="64" y="678" font-size="18" fill="#5D6670">来源：T15 封存绩效核验 · 1,003 个交易日</text>
+    <text x="1216" y="678" font-family="Consolas, monospace" font-size="18" fill="#5D6670" text-anchor="end">05</text>
+  </g>
+</svg>

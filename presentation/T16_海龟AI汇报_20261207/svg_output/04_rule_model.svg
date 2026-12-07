@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, Arial, sans-serif" data-pptx-page-role="content">
+  <rect id="rule-background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+
+  <g id="rule-header" data-pptx-bounds="64 44 1080 120">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="22" fill="#0F7C86">03 / 策略与模型</text>
+    <text x="64" y="136" font-family="SimSun, Cambria, serif" font-size="56" font-weight="bold" fill="#142B43">模型只决定是否放行</text>
+  </g>
+
+  <g id="rule-stack" data-pptx-bounds="64 164 392 438">
+    <text x="64" y="196" font-family="Consolas, monospace" font-size="22" fill="#5D6670">完整交易规则</text>
+    <line x1="64" y1="214" x2="456" y2="214" stroke="#142B43" stroke-width="3"/>
+    <text x="64" y="264" font-size="30" font-weight="bold" fill="#142B43">20 日高点突破</text>
+    <text x="64" y="302" font-size="30" fill="#1F2933">收盘确认，次日开盘</text>
+    <text x="64" y="360" font-size="30" font-weight="bold" fill="#142B43">ATR 定仓</text>
+    <text x="64" y="398" font-size="30" fill="#1F2933">风险 0.5% · 止损 2 ATR</text>
+    <text x="64" y="456" font-size="30" font-weight="bold" fill="#142B43">退出规则</text>
+    <text x="64" y="494" font-size="30" fill="#1F2933">跌破 10 日低点 → 次日退出</text>
+    <line x1="64" y1="530" x2="456" y2="530" stroke="#C8D0D4" stroke-width="1"/>
+    <text x="64" y="574" font-size="30" fill="#0F7C86">模型不影响仓位与退出</text>
+  </g>
+
+  <g id="model-pipeline" data-pptx-bounds="488 164 728 438">
+    <text x="488" y="196" font-family="Consolas, monospace" font-size="22" fill="#0F7C86">模型的作用范围</text>
+    <line x1="488" y1="214" x2="1216" y2="214" stroke="#0F7C86" stroke-width="3"/>
+
+    <circle cx="526" cy="288" r="24" fill="#142B43"/>
+    <text x="526" y="296" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#F7F5EF" text-anchor="middle">1</text>
+    <text x="566" y="278" font-size="30" font-weight="bold" fill="#142B43">三项信号日特征</text>
+    <text x="566" y="316" font-family="Consolas, monospace" font-size="22" fill="#5D6670">return_20 · breakout_atr · atr_ratio</text>
+    <line x1="526" y1="312" x2="526" y2="370" stroke="#C8D0D4" stroke-width="2"/>
+
+    <circle cx="526" cy="402" r="24" fill="#0F7C86"/>
+    <text x="526" y="410" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#F7F5EF" text-anchor="middle">2</text>
+    <text x="566" y="392" font-size="30" font-weight="bold" fill="#142B43">逻辑回归概率</text>
+    <text x="566" y="430" font-size="30" fill="#1F2933">预测十日扣费后为正</text>
+    <line x1="526" y1="426" x2="526" y2="484" stroke="#C8D0D4" stroke-width="2"/>
+
+    <circle cx="526" cy="516" r="24" fill="#D48A2C"/>
+    <text x="526" y="524" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#F7F5EF" text-anchor="middle">3</text>
+    <text x="566" y="506" font-size="30" font-weight="bold" fill="#142B43">固定阈值 0.50</text>
+    <text x="566" y="544" font-size="30" fill="#1F2933">只在空仓候选处决定是否下单</text>
+
+    <rect x="944" y="262" width="224" height="236" fill="#E8EEF0"/>
+    <text x="976" y="310" font-family="Consolas, monospace" font-size="22" fill="#5D6670">训练边界</text>
+    <text x="976" y="362" font-size="30" font-weight="bold" fill="#142B43">705 条拟合</text>
+    <text x="976" y="410" font-size="30" fill="#1F2933">427 正 / 278 负</text>
+    <text x="976" y="462" font-size="30" fill="#142B43">4 条跨期只评分</text>
+  </g>
+
+  <g id="rule-footer" data-pptx-bounds="64 624 1152 48">
+    <text x="64" y="652" font-size="18" fill="#5D6670">来源：T10 训练摘要 · T12 冻结模型</text>
+    <text x="1216" y="652" font-family="Consolas, monospace" font-size="18" fill="#5D6670" text-anchor="end">04</text>
+  </g>
+</svg>

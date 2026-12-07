@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, Arial, sans-serif" data-pptx-page-role="content">
+  <rect id="trade-background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+
+  <g id="trade-header" data-pptx-bounds="64 44 1080 114">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="22" fill="#0F7C86">06 / 实际交易</text>
+    <text x="64" y="136" font-family="SimSun, Cambria, serif" font-size="56" font-weight="bold" fill="#142B43">模型放行，止损接管</text>
+  </g>
+
+  <g id="trade-chart" data-pptx-bounds="64 164 840 476">
+    <image href="../images/t15-gld-gap-stop.png" x="64" y="170" width="840" height="431"
+           preserveAspectRatio="xMidYMid meet"/>
+    <text x="64" y="626" font-size="18" fill="#5D6670">GLD｜2022-01-19 至 2022-01-27｜复权价格</text>
+  </g>
+
+  <g id="trade-ledger" data-pptx-bounds="928 164 288 462">
+    <text x="928" y="198" font-family="Consolas, monospace" font-size="22" fill="#0F7C86">决策账本</text>
+    <line x1="928" y1="218" x2="1216" y2="218" stroke="#142B43" stroke-width="3"/>
+
+    <text x="928" y="256" font-size="22" fill="#5D6670">信号日</text>
+    <text x="1216" y="256" font-family="Consolas, monospace" font-size="22" fill="#142B43" text-anchor="end">2022-01-19</text>
+    <text x="928" y="290" font-size="22" fill="#5D6670">AI 概率</text>
+    <text x="1216" y="290" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#0F7C86" text-anchor="end">0.6155</text>
+    <text x="928" y="324" font-size="22" fill="#5D6670">买入</text>
+    <text x="1216" y="324" font-family="Consolas, monospace" font-size="22" fill="#142B43" text-anchor="end">80 × 172.3100</text>
+    <text x="928" y="358" font-size="22" fill="#5D6670">止损价</text>
+    <text x="1216" y="358" font-family="Consolas, monospace" font-size="22" fill="#142B43" text-anchor="end">169.2217</text>
+    <text x="928" y="392" font-size="22" fill="#5D6670">跳空退出</text>
+    <text x="1216" y="392" font-family="Consolas, monospace" font-size="22" fill="#D48A2C" text-anchor="end">168.0200</text>
+    <line x1="928" y1="416" x2="1216" y2="416" stroke="#C8D0D4" stroke-width="1"/>
+    <text x="928" y="456" font-size="22" fill="#5D6670">扣费净亏损</text>
+    <text x="1216" y="492" font-family="Consolas, monospace" font-size="26" font-weight="bold" fill="#D48A2C" text-anchor="end">−$370.43</text>
+    <text x="928" y="542" font-size="22" fill="#1F2933">概率不等于盈利保证</text>
+    <text x="928" y="576" font-size="22" font-weight="bold" fill="#142B43">执行规则决定实际结果</text>
+  </g>
+
+  <g id="trade-footer" data-pptx-bounds="64 650 1152 42">
+    <text x="64" y="674" font-size="18" fill="#5D6670">来源：T15 GLD 案例 · T13 trades.csv</text>
+    <text x="1216" y="674" font-family="Consolas, monospace" font-size="18" fill="#5D6670" text-anchor="end">07</text>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, Arial, sans-serif" data-pptx-page-role="content">
+  <rect id="funnel-background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+
+  <g id="funnel-header" data-pptx-bounds="64 44 1080 114">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="22" fill="#0F7C86">05 / 为什么零差异</text>
+    <text x="64" y="136" font-family="SimSun, Cambria, serif" font-size="56" font-weight="bold" fill="#142B43">AI 拒绝信号，未拒绝订单</text>
+  </g>
+
+  <g id="funnel-evidence" data-pptx-bounds="64 164 810 478">
+    <image href="../images/t15-candidate-funnel.png" x="64" y="170" width="810" height="416"
+           preserveAspectRatio="xMidYMid meet"/>
+    <line x1="64" y1="604" x2="874" y2="604" stroke="#C8D0D4" stroke-width="1"/>
+    <text x="64" y="626" font-size="18" fill="#5D6670">262 条候选按“是否通过”和“是否已持仓”拆解</text>
+  </g>
+
+  <g id="funnel-zero" data-pptx-bounds="902 164 314 464">
+    <text x="902" y="206" font-family="Consolas, monospace" font-size="22" fill="#5D6670">空仓低分拒绝</text>
+    <text x="902" y="304" font-family="SimSun, Cambria, serif" font-size="88" font-weight="bold" fill="#D48A2C">0</text>
+    <text x="1010" y="286" font-size="30" font-weight="bold" fill="#142B43">条真实订单</text>
+    <text x="902" y="356" font-size="30" fill="#1F2933">模型输出变化</text>
+    <text x="902" y="392" font-size="30" font-weight="bold" fill="#0F7C86">≠ 交易结果变化</text>
+    <line x1="902" y1="422" x2="1216" y2="422" stroke="#C8D0D4" stroke-width="1"/>
+    <text x="902" y="464" font-size="30" fill="#1F2933">SPY：5 条低分</text>
+    <text x="902" y="500" font-size="30" fill="#1F2933">GLD：41 条低分</text>
+    <text x="902" y="554" font-size="30" font-weight="bold" fill="#142B43">46 条全部已持仓</text>
+  </g>
+
+  <g id="funnel-footer" data-pptx-bounds="64 650 1152 42">
+    <text x="64" y="674" font-size="18" fill="#5D6670">来源：T15 候选漏斗 · T13 decisions.csv</text>
+    <text x="1216" y="674" font-family="Consolas, monospace" font-size="18" fill="#5D6670" text-anchor="end">06</text>
+  </g>
+</svg>

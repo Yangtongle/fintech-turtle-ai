@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Microsoft YaHei, Arial, sans-serif" data-pptx-page-role="cover">
+  <rect id="cover-background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F5EF"/>
+  <rect id="cover-field" data-pptx-role="decoration" x="826" y="0" width="454" height="720" fill="#142B43"/>
+  <rect id="cover-accent" data-pptx-role="decoration" x="826" y="0" width="8" height="720" fill="#0F7C86"/>
+
+  <g id="cover-meta" data-pptx-bounds="64 48 700 44">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="22" fill="#5D6670">金融科技与人工智能 · 6人小组 · 2026</text>
+  </g>
+
+  <g id="cover-title" data-pptx-bounds="64 138 700 242">
+    <text x="64" y="252" font-family="SimSun, Cambria, serif" font-size="88" font-weight="bold" fill="#142B43">海龟策略</text>
+    <text x="64" y="344" font-family="SimSun, Cambria, serif" font-size="88" font-weight="bold" fill="#142B43">与 AI 过滤</text>
+    <line x1="64" y1="366" x2="426" y2="366" stroke="#0F7C86" stroke-width="6"/>
+  </g>
+
+  <g id="cover-subtitle" data-pptx-bounds="64 396 700 150">
+    <text x="64" y="442" font-size="34" fill="#1F2933">规则说可以买，AI 还应不应该再筛一次？</text>
+    <text x="64" y="492" font-size="30" fill="#5D6670">SPY + GLD｜2010–2021 训练<tspan x="64" dy="38">2022–2025 封存测试</tspan></text>
+  </g>
+
+  <g id="cover-rule-ai-trade" data-pptx-bounds="858 76 352 560">
+    <text x="888" y="122" font-family="Consolas, monospace" font-size="22" fill="#C8D0D4">一个窄问题</text>
+    <circle cx="906" cy="196" r="18" fill="#0F7C86"/>
+    <text x="906" y="203" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#F7F5EF" text-anchor="middle">1</text>
+    <text x="944" y="206" font-size="30" font-weight="bold" fill="#F7F5EF">规则产生突破</text>
+    <line x1="906" y1="222" x2="906" y2="286" stroke="#5D6670" stroke-width="2"/>
+    <circle cx="906" cy="314" r="18" fill="#0F7C86"/>
+    <text x="906" y="321" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#F7F5EF" text-anchor="middle">2</text>
+    <text x="944" y="324" font-size="30" font-weight="bold" fill="#F7F5EF">模型决定放行</text>
+    <line x1="906" y1="340" x2="906" y2="404" stroke="#5D6670" stroke-width="2"/>
+    <circle cx="906" cy="432" r="18" fill="#D48A2C"/>
+    <text x="906" y="439" font-family="Consolas, monospace" font-size="22" font-weight="bold" fill="#F7F5EF" text-anchor="middle">3</text>
+    <text x="944" y="442" font-size="30" font-weight="bold" fill="#F7F5EF">次日开盘交易</text>
+    <text x="888" y="522" font-size="30" fill="#E8EEF0">同一规则<tspan x="888" dy="38">只多一道放行条件</tspan></text>
+  </g>
+
+  <g id="cover-footer" data-pptx-bounds="64 636 700 36">
+    <text x="64" y="664" font-size="18" fill="#5D6670">T16 · 汇报人 古凌风 · 数据来自 T13/T15/T17 已复核归档</text>
+  </g>
+</svg>

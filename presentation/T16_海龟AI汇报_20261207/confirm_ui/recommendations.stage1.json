@@ -1,0 +1,36 @@
+{
+  "stage": "stage1",
+  "lang": "zh",
+  "primary_language": "zh-CN",
+  "recommend": {
+    "canvas": "ppt169"
+  },
+  "audience": {
+    "value": "金融科技与人工智能课程的教师和同班同学；具备基础金融与机器学习知识，但未参与本组实验"
+  },
+  "communication_intent": {
+    "value": "先解释研究问题与证据链，再呈现三组结果和中性结论；使听众理解 AI 为什么没有改变封存期成交，并相信该结论可复现"
+  },
+  "audience_outcome": {
+    "value": "听众能复述三组关键指标，指出 46 条低分候选均在已持仓时出现，并说明为什么不能把回撤下降归因于 AI"
+  },
+  "core_message": {
+    "value": "在本次 SPY/GLD 封存测试中，逻辑回归入场过滤没有改变任何交易或绩效；46 条低分候选全部出现在已持仓阶段，空仓拒绝路径的实际触发次数为零"
+  },
+  "delivery_context": {
+    "value": "由古凌风主讲的课堂项目答辩，暂按约 8 分钟设计并预留问答；次要是供教师和组员课后阅读的留档材料"
+  },
+  "artifact_afterlife": {
+    "value": "作为课程提交材料、组内复核依据和后续研究汇报的可复用底稿"
+  },
+  "content_divergence": {
+    "value": ""
+  },
+  "template_options": {
+    "schema_version": 1,
+    "phase": "template",
+    "lang": "zh",
+    "default_mode": "free_design",
+    "explicit_workspace_roots": []
+  }
+}
