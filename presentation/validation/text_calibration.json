@@ -1,0 +1,118 @@
+{
+  "roles": {
+    "body": {
+      "family": "Microsoft YaHei, Arial, sans-serif",
+      "size": 30.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 3.1,
+      "latin_chars_per_100px": 6.5,
+      "caps_chars_per_100px": 6.0,
+      "digits_chars_per_100px": 5.7,
+      "citation_chars_per_100px": 6.0,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 1058.9,
+        "slide": "P09",
+        "text": "pre-register any new filter scope rathe…"
+      }
+    },
+    "title": {
+      "family": "SimSun, Cambria, serif",
+      "size": 56.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 1.6,
+      "latin_chars_per_100px": 3.2,
+      "caps_chars_per_100px": 2.6,
+      "digits_chars_per_100px": 2.9,
+      "citation_chars_per_100px": 2.9,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 878.1,
+        "slide": "P11",
+        "text": "拒绝逻辑成立，真实路径未触发"
+      }
+    },
+    "subtitle": {
+      "family": "SimSun, Cambria, serif",
+      "size": 36.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 2.5,
+      "latin_chars_per_100px": 4.9,
+      "caps_chars_per_100px": 4.1,
+      "digits_chars_per_100px": 4.5,
+      "citation_chars_per_100px": 4.5,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 3085.5,
+        "slide": "P01",
+        "text": "The project tests one narrow interventi…"
+      }
+    },
+    "annotation": {
+      "family": "Consolas, monospace",
+      "size": 22.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 4.3,
+      "latin_chars_per_100px": 7.7,
+      "caps_chars_per_100px": 7.4,
+      "digits_chars_per_100px": 7.8,
+      "citation_chars_per_100px": 7.7,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "data": {
+      "family": "Consolas, monospace",
+      "size": 26.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 3.6,
+      "latin_chars_per_100px": 6.5,
+      "caps_chars_per_100px": 6.2,
+      "digits_chars_per_100px": 6.6,
+      "citation_chars_per_100px": 6.5,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "display": {
+      "family": "SimSun, Cambria, serif",
+      "size": 88.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 1.0,
+      "latin_chars_per_100px": 2.0,
+      "caps_chars_per_100px": 1.7,
+      "digits_chars_per_100px": 1.8,
+      "citation_chars_per_100px": 1.9,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "footnote": {
+      "family": "Microsoft YaHei, Arial, sans-serif",
+      "size": 18.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 5.2,
+      "latin_chars_per_100px": 10.8,
+      "caps_chars_per_100px": 10.0,
+      "digits_chars_per_100px": 9.5,
+      "citation_chars_per_100px": 10.0,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "lead": {
+      "family": "Microsoft YaHei, Arial, sans-serif",
+      "size": 34.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 2.8,
+      "latin_chars_per_100px": 5.7,
+      "caps_chars_per_100px": 5.3,
+      "digits_chars_per_100px": 5.0,
+      "citation_chars_per_100px": 5.3,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    }
+  },
+  "script_samples": {},
+  "source": "spec_lock.md",
+  "generated_at": "2026-12-07T07:41:42Z",
+  "notes": [
+    "every role is measured at normal weight; recalibrate a role realized as bold deck-wide with --role NAME:FAMILY:SIZE:bold: bold widens Latin and digits about 7%, while the bundled advance table gives CJK one width for both weights"
+  ]
+}

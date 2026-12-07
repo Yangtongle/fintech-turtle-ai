@@ -1,0 +1,6 @@
+No,Filename,Width,Height,AspectRatio,PixelAspectRatio,SourceDisplayRatio,RatioSource,Format,HasTransparentPixels,UsageCount,DisplayRatioVariants,AssetKind,SvgRenderable,PptxNativeSupported,SizeKB,Category
+1,t15-candidate-funnel.png,1925,988,1.95,1.95,,native,PNG,False,1,,bitmap,True,True,114.6,Wide landscape
+2,t15-gld-case.png,1925,988,1.95,1.95,,native,PNG,False,1,,bitmap,True,True,179.6,Wide landscape
+3,t15-gld-gap-stop.png,1925,988,1.95,1.95,,native,PNG,False,1,,bitmap,True,True,150.1,Wide landscape
+4,t15-performance.png,1925,1268,1.52,1.52,,native,PNG,False,1,,bitmap,True,True,228.7,Wide landscape
+5,t15-ten-day-diagnostic.png,1925,988,1.95,1.95,,native,PNG,False,1,,bitmap,True,True,123.3,Wide landscape
