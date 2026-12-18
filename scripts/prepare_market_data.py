@@ -10,8 +10,6 @@ from decimal import Decimal
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-import exchange_calendars
-
 
 SYMBOLS = ("SPY", "GLD")
 START = "2010-01-01"
@@ -25,7 +23,7 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def read_prices(path, symbol, sessions):
+def read_prices(path, symbol, sessions, *, preserve_close_ties=False):
     chart = json.loads(path.read_bytes(), parse_float=Decimal)["chart"]
     if chart["error"] is not None or len(chart.get("result") or []) != 1:
         raise ValueError(f"{symbol}: expected one successful Yahoo Finance result")
@@ -72,12 +70,17 @@ def read_prices(path, symbol, sessions):
             raise ValueError(f"{symbol} {day}: invalid volume")
 
         factor = Decimal(adjusted_close) / Decimal(close)
-        adjusted = [format(Decimal(price) * factor, ".10f") for price in (opening, high, low)]
+        # Equal raw prices should remain equal even at an exact half tick. The
+        # optional path avoids double rounding while preserving legacy snapshots.
+        adjusted = [format(adjusted_close if preserve_close_ties and price == close
+                           else Decimal(price) * factor, ".10f") for price in (opening, high, low)]
         rows.append((day, symbol, *adjusted, format(adjusted_close, ".10f"), volume))
     return rows
 
 
 def main():
+    import exchange_calendars
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="directory containing SPY.json and GLD.json")
     parser.add_argument("output", type=Path, help="directory for the two validated CSV files")

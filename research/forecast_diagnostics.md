@@ -1,0 +1,8 @@
+# Exploratory interpretation of range forecasts
+
+The primary and additional backtests are complete. A descriptive split at trailing five-session mean true range below versus at least current ATR showed larger forecast gains in the first group. The question for this follow-up is whether the model simply corrects a general tendency for ATR to overstate movement on breakout dates, and which information carries the remaining signal. This is a post hoc explanatory analysis. Keep the original forecasts, results, strategy choices and thresholds unchanged.
+
+* Freeze each set of measured entries, including the 1,900 continuous entries and the original two transfer groups. Retain the later 2026 window as a negative check.
+* Estimate the median log ratio of future range to ATR on previous development purchases with fully known five-session outcomes. Compare a single conditional-on-entry constant and a split by whether trailing five-session range is below ATR. The latter uses only two training medians. Do not calibrate on evaluation funds.
+* Retrain the same ridge-plus-boost forecast after zeroing one full group of predictors in training and assessment. Use four non-overlapping groups covering local range and dispersion, price trends and drawdowns, gaps and bar shape, and contemporaneous SPY information. Keep the feature count, other inputs, random seed, fitting dates and endpoint unchanged. Reconstruct the full model as a positive control.
+* Present the direction and magnitude of changes in absolute log loss. For a highly correlated group, removal can leave redundant information elsewhere. No causal interpretation or replacement of the selected model follows.

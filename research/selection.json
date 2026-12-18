@@ -1,0 +1,82 @@
+{
+  "development": [
+    "SPY",
+    "GLD",
+    "QQQ",
+    "IWM",
+    "EFA",
+    "EEM",
+    "TLT",
+    "HYG",
+    "LQD",
+    "VNQ",
+    "DBC",
+    "SLV"
+  ],
+  "final_development_session": "2021-12-31",
+  "panel_manifest_sha256": "dac6eba0e5fc782570c5f0b891d5966bed55e5ecefd70dd1ee1106750f70ba8b",
+  "range_model": "blend",
+  "payoff_model": "forest",
+  "pooled": {
+    "matured": 354,
+    "closed": 348,
+    "mean_abs_log_error": {
+      "atr": 0.2740701569079969,
+      "recent5": 0.2727959627776667,
+      "constant": 0.2588936020111212,
+      "har": 0.25657398421848565,
+      "ridge": 0.22801515761505453,
+      "boost": 0.22422975533956813,
+      "blend": 0.2240624683691548
+    },
+    "payoff_rank_correlation": {
+      "original3": -0.11845488038537727,
+      "ridge": -0.06188291699257428,
+      "forest": 0.04344719954828989,
+      "blend": -0.0239539611052091,
+      "low_fee": 0.18177003502575603
+    }
+  },
+  "windows": {
+    "2016": {
+      "matured": 182,
+      "closed": 179,
+      "mean_abs_log_error": {
+        "atr": 0.25366022565736646,
+        "recent5": 0.27066070002957987,
+        "constant": 0.2425205018504576,
+        "har": 0.24402322713870775,
+        "ridge": 0.22255972816092637,
+        "boost": 0.21875297082859313,
+        "blend": 0.2185971460915831
+      },
+      "payoff_rank_correlation": {
+        "original3": -0.19461427405687026,
+        "ridge": -0.05306007155859645,
+        "forest": -0.019979913376435877,
+        "blend": -0.03307597346891804,
+        "low_fee": 0.12383821898604395
+      }
+    },
+    "2019": {
+      "matured": 172,
+      "closed": 169,
+      "mean_abs_log_error": {
+        "atr": 0.2956667120685476,
+        "recent5": 0.2750553687087818,
+        "constant": 0.2762186265997304,
+        "har": 0.2698544364773205,
+        "ridge": 0.23378776320023673,
+        "boost": 0.2300249575546695,
+        "blend": 0.22984554194193416
+      },
+      "payoff_rank_correlation": {
+        "original3": -0.015439311819402321,
+        "ridge": -0.055524339913480186,
+        "forest": 0.12257719655909702,
+        "blend": -0.007834021182437473,
+        "low_fee": 0.2243796927054846
+      }
+    }
+  }
+}

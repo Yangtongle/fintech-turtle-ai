@@ -1,5 +1,44 @@
 /data/samples/2018H1/T05_SPY_labeled.csv text eol=lf
 /data/market/t06-20261130/*.csv text eol=lf
+/data/market/risk-panel/*.csv text eol=lf
+# Preserve the exact hashed inputs, including the two CRLF manifests and the
+# recorded study plan's line-ending space. Reformatting invalidates the audit.
+/data/market/risk-panel/manifest.json -text whitespace=cr-at-eol
+/research/selection.json -text whitespace=cr-at-eol
+/research/design.md text eol=lf whitespace=-blank-at-eol
+/research/explorer.html text eol=lf
+/research/development.csv text eol=lf
+/research/replication.md text eol=lf
+/research/position_check.md text eol=lf
+/research/size_validation.md text eol=lf
+/data/market/size-validation/*.csv text eol=lf
+/data/market/size-validation/manifest.json text eol=lf
+/output/size-validation/** text eol=lf
+/output/pooled/** text eol=lf
+/research/forecast_diagnostics.md text eol=lf
+/research/continuity.md text eol=lf
+/output/model/*.json text eol=lf
+/output/checks/*.csv text eol=lf
+/output/checks/*.json text eol=lf
+/output/checks/results.sha256 text eol=lf
+/output/experiment/** -text
+/output/sizing/*.csv text eol=lf
+/output/sizing/*.json text eol=lf
+/output/mechanism/*.json text eol=lf
+/output/mechanism/*.csv text eol=lf
+/output/final/*.tex text eol=lf
+/output/*.html text eol=lf
+/output/rolling/**/*.csv text eol=lf
+/output/rolling/**/*.json text eol=lf
+/output/controls/**/*.csv text eol=lf
+/output/controls/**/*.json text eol=lf
+/output/final/neurips_2026.sty -text
+/data/market/replication/*.csv text eol=lf
+/data/market/replication/manifest.json text eol=lf
+/output/panel/**/*.csv text eol=lf
+/output/panel/**/*.json text eol=lf
+/output/replication/**/*.csv text eol=lf
+/output/replication/**/*.json text eol=lf
 /data/signals/t06-20261130/T07_candidates.csv text eol=lf
 /data/model/t06-20261130/*.csv text eol=lf
 /data/model/t06-20261130/T10_summary.json text eol=lf

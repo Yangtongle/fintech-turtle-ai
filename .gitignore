@@ -7,3 +7,27 @@ __pycache__/
 海龟趋势跟踪交易系统项目规划.docx
 /data/local/
 .t10.lock
+
+# Provider extracts stay in the course data package. Track their manifests.
+/data/market/risk-panel/*.csv
+/data/market/replication/*.csv
+/data/market/size-validation/*.csv
+/rerun/
+
+# Keep generated ledgers, presentation copies and delivery archives local.
+/output/*.zip
+/output/*.pdf
+/output/*.html
+/output/pdf/
+/output/final/
+/output/controls/
+/output/experiment/
+/output/mechanism/
+/output/panel/
+/output/replication/
+/output/rolling/
+/output/size-validation/
+/output/sizing/
+/output/pooled/daily.csv
+/output/checks/*.json
+/output/checks/*.csv
