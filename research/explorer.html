@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>AI 怎样改变海龟交易？｜金融科技与人工智能</title>
+<style>
+:root{--ink:#152f3f;--dim:#506471;--line:#ced9de;--paper:#fff;--bg:#f3f6f6;--teal:#006956;--pale:#e7f4f0;--blue:#536a91;--warn:#a74023;--soft:#faf0ed}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.65 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1176px;margin:auto;padding:0 32px}
+header{padding-top:28px}
+.brand,.row,nav,.legend,.pager{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{color:var(--teal);font-size:13px;font-weight:700;letter-spacing:.05em;gap:8px}
+.en{font-size:12px;letter-spacing:.15em;color:var(--dim);font-weight:600}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.2vw,40px);letter-spacing:-.04em;line-height:1.35;margin:12px 0}
+h2{font-size:21px;line-height:1.4}h3{font-size:17px}
+.lead{color:var(--dim);max-width:54em}.row{justify-content:space-between}
+nav{gap:4px;border-bottom:1px solid var(--line);margin:20px 0 20px}
+button,select,input{font:inherit;color:inherit;max-width:100%;accent-color:var(--teal)}
+select,button{background:var(--paper);min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+button:disabled{opacity:.54;cursor:default}button:not(:disabled):hover,select:hover{background:var(--pale)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+nav button{border:none;border-radius:0;padding:12px 20px 10px;background:none;color:var(--dim);border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{font-weight:700;color:var(--teal);border-bottom-color:var(--teal)}
+nav small{font:600 12px/1 Arial,sans-serif;margin-right:8px}
+section,article{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:28px;margin-bottom:16px}
+.split{display:grid;grid-template-columns:28% minmax(0,1fr);gap:32px;align-items:center}
+aside{padding-right:24px;border-right:1px solid var(--line)}
+.big{font:600 clamp(32px,4.3vw,55px)/1.14 "Segoe UI",Arial,sans-serif;letter-spacing:-.045em;color:var(--teal);margin:6px 0}
+.positive{color:var(--teal)}.negative{color:var(--warn)}
+hr{margin:16px 0;border:none;border-top:1px solid var(--line)}
+.caption,label,footer,.small{font-size:14px;color:var(--dim)}
+label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+label select{color:var(--ink);font-size:16px}
+.chart{width:100%;display:block;overflow:visible;margin:16px 0 8px}
+.chart text{font:13px "Segoe UI",Arial,sans-serif;fill:var(--dim)}
+.chart text.direct{font-weight:600;fill:var(--teal)}
+.legend{font-size:14px;color:var(--dim);gap:20px}
+.line{display:inline-block;width:24px;vertical-align:middle;margin-right:6px;border-top:3px solid var(--teal)}
+.rule{border-top:3px dashed var(--blue)}
+.explain{background:var(--pale);color:var(--ink);border-left:4px solid var(--teal);padding:12px 16px;margin-top:16px;font-size:15px}
+.readout{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.readout span{white-space:nowrap}
+input[type=range]{width:100%;margin:8px 0;min-height:24px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.facts p{margin-top:4px;color:var(--dim);font-size:15px}
+.scroll{overflow:auto;max-width:100%;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:10px 12px}
+th:first-child,td:first-child{text-align:left;padding-left:4px}
+td:last-child,th:last-child{padding-right:4px}
+th{font-weight:600;color:var(--dim)}tr:last-child td{border-bottom:0}tr.hl{background:var(--pale)}
+tr:hover td{background:var(--bg)}
+.range-row{margin-top:20px}.stack{height:30px;display:flex;border-radius:3px;overflow:hidden;margin:8px 0}
+.stack i{background:var(--blue)}.stack i:nth-child(2){background:var(--teal)}.stack i:nth-child(3){background:var(--warn)}
+.bars{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.pager{justify-content:flex-end;margin-top:12px;gap:8px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:12px 0 0;color:var(--dim)}
+footer{padding:8px 32px 28px;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:850px){.split{grid-template-columns:1fr;gap:16px}aside{border:0;padding:0 0 12px;border-bottom:1px solid var(--line)}
+aside hr{display:none}aside p{margin-bottom:4px}.grid{grid-template-columns:1fr;gap:16px}section,article{padding:20px}}
+@media(max-width:600px){main,header,footer{padding-left:12px;padding-right:12px}header{padding-top:16px}nav{gap:0}nav button{flex:1;padding:12px 2px;font-size:15px}nav small{display:none}
+h2{font-size:18px}.en{font-size:11px}.lead{font-size:15px}.brand{letter-spacing:0}.caption,.readout,footer{font-size:13px}
+section,article{padding:16px}.big{font-size:36px}.toolbar label,.row label{width:100%}select{flex:1;min-width:0}label{gap:6px}.bars{font-size:13px}.legend{gap:12px}th,td{padding:8px}.pager{justify-content:space-between}.chart text{font-size:11px}}
+@media(max-width:600px){.row label:has(#window){display:block}#window{width:100%;margin-top:4px;font-size:15px}
+.scroll:before{content:"左右滑动查看完整表格";display:block;margin-bottom:4px;font-size:12px;color:var(--dim)}}
+@media print{body{background:var(--paper)}header,main,footer{padding:8px}nav,.pager,input{display:none}section,article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M1 18h7V9h8v4h6V3h7M1 22h28" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>金融科技与人工智能 <span class="en"> / ETF RESEARCH</span></div>
+<h1>AI 怎样改变海龟交易？</h1>
+<p class="lead">ETF 突破前 20 日高点后，预测波幅能否改善仓位？按预期盈亏筛选交易能否提高净收益？</p>
+<nav aria-label="研究问题">
+<button aria-pressed="true" data-view="overview"><small>01</small>核心发现</button>
+<button aria-pressed="false" data-view="forecast"><small>02</small>预测波幅</button>
+<button aria-pressed="false" data-view="sizing"><small>03</small>分配仓位</button>
+<button aria-pressed="false" data-view="filter"><small>04</small>过滤交易</button>
+</nav>
+</header>
+<main>
+<noscript>请启用浏览器 JavaScript 以查看离线图表和逐笔记录。</noscript>
+<div id="overview">
+<section>
+<div class="row"><h2>同一批交易，AI 能帮我们买得更合适吗？</h2><label>连续回测<select id="cohort"></select></label></div>
+<p class="caption">2016 年 1 月至 2026 年 11 月。模型仅用另外 12 只 ETF 的历史数据训练，逐年更新。三个仓位方案的买卖日期相同。</p>
+<div class="grid facts" id="results" aria-live="polite" style="margin-top:20px"></div>
+<div class="scroll"><table aria-label="连续回测仓位与实际表现"><thead><tr><th>仓位方案</th><th>达标笔数</th><th>高于目标 125%</th><th>净亏损超 0.5%</th><th>资金占用</th><th>累计净收益</th><th>最大回撤</th></tr></thead><tbody id="policyBody"></tbody></table></div>
+<div class="explain" id="conclusion"></div>
+<p class="caption" style="margin-top:12px">达标指波幅敞口在目标的 75% 至 125% 之间。净亏损按每只 ETF 开仓前账户权益计算，只统计已经卖出的交易。两种指标分别衡量波动规模与实际盈亏。</p>
+</section>
+<article>
+<h2>逐笔查看模型怎样改变股数</h2>
+<div class="toolbar"><label>基金<select id="orderFund"></select></label><label>突破日<select id="orderDate"></select></label></div>
+<p class="caption" id="orderInfo" style="margin-top:12px"></p>
+<div class="scroll"><table aria-label="同一笔交易的三种仓位"><thead><tr><th>仓位方案</th><th>买入股数</th><th>目标金额</th><th>波幅敞口</th><th>目标达成比例</th><th>净盈亏</th></tr></thead><tbody id="orderBody"></tbody></table></div>
+<div class="explain" id="orderMeaning" aria-live="polite"></div>
+<p class="caption" style="margin-top:10px">表中金额以美元计。每种方案用各自开仓前的权益乘以 0.375% 计算目标。事后波幅敞口按股数 × 未来五日平均真实波幅 × 2 计算。提前离场也保留五天完整波幅，期末未平仓按最后收盘估值。</p>
+</article>
+</div>
+<div id="forecast" hidden>
+<section class="split">
+<aside>
+<div class="en">2016.01 – 2026.11</div>
+<div class="big" id="gain"></div>
+<h2>五日波幅预测误差降幅</h2>
+<p class="caption" id="interval"></p><hr>
+<p>36 只未用于拟合的 ETF<br><b>1,900 次</b>历史模拟开仓</p>
+<p class="caption">按年更新模型，跨年保留仓位。</p>
+</aside>
+<div>
+<div class="row"><h2>每年比 ATR 少多少误差？</h2><label>查看<select id="year"></select></label></div>
+<svg id="annual" class="chart" role="img" aria-label="各年度平均绝对对数误差降幅"></svg>
+<p id="yearText" class="readout" aria-live="polite"></p>
+</div>
+</section>
+<article class="grid facts">
+<div><h3>预测对象</h3><p>用截至突破日收盘的数据，预测未来五个交易日真实波幅的均值。它描述波动大小，不含涨跌方向。</p></div>
+<div><h3>基准与模型</h3><p>基准为 20 日 ATR。岭回归与梯度提升树各给出一个对数预测，取平均再还原成美元波幅。</p></div>
+<div><h3>跨市场表现</h3><p id="spread"></p></div>
+</article>
+<article><details><summary>简单校正 ATR 就够了吗？</summary>
+<p>事后检查发现，当最近五日的平均真实波幅低于 ATR 时，模型误差降幅为 20.96%，其余时候为 8.91%。我们只用此前的训练交易，为这两类情况分别估计一个中位数调整系数。</p>
+<p>连续回测中，传统 ATR、两档中位数规则、完整模型的平均绝对对数误差分别为 0.2601、0.2326 和 0.2193。模型相对两档规则仍降低了 5.71%。这项追加诊断没有用来改选模型。</p>
+</details></article>
+</div>
+<div id="sizing" hidden>
+<section>
+<div class="row"><h2>同样的开仓日，股数改变后更接近目标吗？</h2><label>仓位方案<select id="policy">
+<option value="range">按预测调整</option><option value="neutral">校准平均预算</option><option value="smear">校正对数偏差</option><option value="har">三周期线性模型</option>
+</select></label></div>
+<p class="caption">前两组 36 只基金连续回测共 1,900 笔。目标敞口为开仓前账户权益的 0.375%，按每笔持股数乘以未来五日平均真实波幅的两倍衡量。</p>
+<div id="rangeBars"></div>
+<div id="rangeText" class="explain" aria-live="polite"></div>
+<div class="scroll"><table aria-label="仓位策略比较"><thead><tr><th>仓位策略</th><th>平均绝对偏差</th><th>超过 150% 的笔数</th><th>资金占用</th><th>累计净收益</th><th>最大回撤</th></tr></thead><tbody id="sizes"></tbody></table></div>
+</section>
+<article><h3>怎样理解风险预算？</h3><p class="caption" id="sizeMethod"></p><p>这里的敞口是波幅代理指标。止损仍按信号日 2 倍 ATR 设置，跳空和手续费都可能让实际亏损超过计划。上述比较均保留原有买卖日期。</p></article>
+</div>
+<div id="filter" hidden>
+<section>
+<div class="row"><h2>过滤前后的累计净收益</h2><label>样本<select id="window"></select></label></div>
+<div class="row" style="margin-top:16px"><div class="legend"><span><i class="line rule"></i>海龟规则</span><span><i class="line"></i>收益过滤器</span></div><b id="delta" aria-live="polite"></b></div>
+<svg id="curve" class="chart" role="img" aria-label="两条策略的逐日累计收益折线图"></svg>
+<label for="day">按日检查净值</label><input type="range" id="day" min="0" max="1" step="1" value="1">
+<div class="readout" id="dayText" aria-live="polite"></div>
+<div class="scroll"><table aria-label="过滤前后表现"><thead><tr><th>策略</th><th>累计净收益</th><th>最大回撤</th><th>开仓</th><th>平均资金占用</th><th>费用（美元）</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<div class="explain" id="gateText"></div>
+</section>
+<article id="orders">
+<h2>查一笔突破信号</h2>
+<p class="caption">每个分账户最多持有一笔仓位。空仓时，扣除双边交易成本后，若每单位初始风险的预期收益大于零，下一交易日开盘才可买入。</p>
+<div class="toolbar">
+<label>标的<select id="ticker"></select></label>
+<label>订单类型<select id="status"><option value="changed">两组决策不同</option><option value="veto">空仓时被过滤</option><option value="added">仅过滤组买入</option><option value="all">全部突破</option></select></label>
+</div>
+<div class="scroll"><table aria-label="逐笔回放"><thead><tr><th>信号日</th><th>ETF</th><th>预测值 R</th><th>规则组</th><th>过滤组</th><th>买入日</th><th>退出日</th><th>规则净盈亏</th><th>过滤净盈亏</th></tr></thead><tbody id="events"></tbody></table></div>
+<div class="pager"><span id="count" class="small" aria-live="polite"></span><button id="prev">上一页</button><button id="next">下一页</button></div>
+<p class="caption">盈亏单位为美元。期末未平仓按收盘价估值。持仓期间的信号无法触发加仓，分数为负也不会触发卖出。R 表示以初始止损金额为单位的净盈亏。</p>
+</article>
+</div>
+<article><details><summary>实验口径与证据范围</summary>
+<p>在 SPY、GLD 上另设逻辑回归基准。在 2022–2025 年的 262 次突破中，46 次低分全部出现在已经持仓时，45 次可开仓信号均被放行。</p>
+<p>研究用 12 只 ETF 训练，另外 16 只做第一组检验，再用 20 只复核。其后追加 24 只基金检验仓位。各组标的不同，市场年份相同。核心发现合并了后 60 只基金，预测和仓位细节页保留前两组 36 只。2022–2025 年和 2026 年单独窗口均使用截至 2021 年训练的模型，窗口初始空仓。连续回测每年更新一次模型，持仓不清零。</p>
+<p>每只 ETF 初始资金 50,000 美元，收盘突破前 20 日最高价后次日开盘成交。单边费用 0.10%，不使用杠杆，按调整后价格模拟整股。过滤组初始止损预算为每个账户的 0.50%，仓位试验单独采用 0.375% 的中间预算。过滤器在 2016–2018、2019–2021 年两组独立窗口分别使用截至 2015、2018 年的训练数据。</p>
+<p>区间来自 4,000 次跨基金同步的 20 交易日循环分块重抽，反映给定策略和历史样本下的不确定性。选取基金和制定研究方案时，原两只 ETF 的结果已知。不同窗口不可拼接成一条实盘收益曲线。</p>
+</details></article>
+</main>
+<footer>金融科技与人工智能课程项目　·　行情源为 Yahoo Finance，历史快照截止 2026 年 11 月 30 日。所有结果均为历史模拟。</footer>
+<script id="dataset" type="application/json"><!--EVIDENCE--></script>
+<script>
+"use strict"
+const $=id=>document.getElementById(id)
+const db=JSON.parse($("dataset").textContent)
+const f=(n,d=2)=>Number(n).toFixed(d).replace("-","−")
+const pc=(n,d=2)=>f(n,d)+"%"
+const signed=(n,d=2)=>(n>0?"+":"")+f(n,d)
+const fmt=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})
+const set=(id,html)=>{$(id).innerHTML=html}
+const opts=items=>items.map(([id,s])=>`<option value="${id}">${s}</option>`).join("")
+const row=(cols,hl=false)=>`<tr class="${hl?'hl':''}">${cols.map(v=>`<td>${v}</td>`).join("")}</tr>`
+const txt=(x,y,t,extra="")=>`<text x="${x}" y="${y}" ${extra}>${t}</text>`
+const line=(x,y,a,b,stroke="var(--line)")=>`<path d="M${x} ${y} L${a} ${b}" stroke="${stroke}" fill="none"/>`
+const all=db.annual.at(-1),years=db.annual.slice(0,-1)
+let current="overview",page=0
+const accountKeys=["mid","range","neutral"],labels=["固定预算","按预测调整","校准平均预算"]
+function overview(){
+ const g=db.panels[+$("cohort").value],a=g.band.mid,b=g.band.neutral,p=g.profits
+ const info=(big,head,text)=>'<div><div class="big">'+big+'</div><h3>'+head+'</h3><p>'+text+'</p></div>'
+ const money=+p.neutral.cumulative_return_pct-p.mid.cumulative_return_pct
+ set("results",info(pc(g.change),"波幅预测误差降幅",g.n.toLocaleString("en-US")+" 笔模拟开仓，平均绝对对数误差由 "+f(g.before,4)+" 降至 "+f(g.after,4)+"。")
+    +info((b.within_25-a.within_25)+" 笔","校准后新增达标交易","与固定预算相比，波幅敞口高于目标 125% 的交易减少了 "+(a.above_125-b.above_125)+" 笔。")
+    +info((p.mid.loss_gt_50bp-p.neutral.loss_gt_50bp)+" 笔","校准后减少的大额亏损","共 "+Number(p.mid.closed).toLocaleString("en-US")+" 笔已平仓交易，统计净亏损超过该账户开仓前权益 0.5% 的次数。"))
+ set("policyBody",accountKeys.map((k,i)=>{
+   const m=p[k],t=g.band[k]
+   return row([labels[i],t.within_25,t.above_125,m.loss_gt_50bp,pc(m.average_capital_use_pct),pc(m.cumulative_return_pct,3),pc(m.max_drawdown_pct,3)],i===2)
+ }).join(""))
+ set("conclusion","预测误差降幅的 95% 分块重抽区间为 <b>"+pc(g.ci[0])+" 至 "+pc(g.ci[1])+"</b>。相对固定预算，校准后的累计净收益变化为 <b>"+signed(money,3)+" 个百分点</b>，区间为 "+signed(g.return_ci[0],2)+" 至 "+signed(g.return_ci[1],2)+" 个百分点。预测改善更有把握，长期收益优势尚未确定。")
+ const tickers=(g.names||Object.keys(db.sampleOrders)).slice().sort()
+ set("orderFund",opts(tickers.map(s=>[s,s])))
+ $("orderFund").value=tickers.includes("DIA")?"DIA":"IJS"
+ pickFund()
+}
+function pickFund(){
+ const trades=db.sampleOrders[$("orderFund").value]
+ set("orderDate",opts(trades.map((a,i)=>[i,a[0]])))
+ pickOrder()
+}
+function pickOrder(){
+ const sym=$("orderFund").value,v=db.sampleOrders[sym][+$("orderDate").value]
+ $("orderInfo").textContent=v[1]+" 以 "+f(v[6],2)+" 美元开仓，"+(v[2]?v[2]+" 卖出。":"期末仍持有。")+"信号日 ATR 为 "+f(v[3],3)+"，预测五日波幅 "+f(v[4],3)+"，实际 "+f(v[5],3)+"。"
+ const dev=[]
+ set("orderBody",v.slice(7).map(([q,eq,pnl],i)=>{
+   const target=.00375*eq,amount=q*2*v[5]
+   dev.push(Math.abs(amount/target-1)*100)
+   return row([labels[i],q,fmt(target),fmt(amount),pc(100*amount/target),signed(pnl)],i===2)
+ }).join(""))
+ const best=Math.min(...dev),ix=dev.indexOf(best)
+ const result=dev.every(x=>x===dev[0])?"三个方案的目标偏差相同。":"本笔最接近目标的方案为"+labels[ix]+"，绝对偏差为 "+pc(best)+"。"
+ $("orderMeaning").textContent=result+"校准组与固定组的净盈亏相差 "+signed(v[9][2]-v[7][2])+" 美元。目标更接近并不保证净盈亏更高。"
+}
+function annual(){
+ const el=$("annual"),w=el.clientWidth,narrow=w<490,h=narrow?222:248,left=32,step=(w-left-4)/years.length
+ const scale=y=>h-30-y*(h-50)/30
+ let svg=""
+ for(let y=0;y<=30;y+=10)svg+=line(left,scale(y),w,scale(y))+txt(left-6,scale(y)+4,y+"%",'text-anchor="end"')
+ years.forEach((r,i)=>{
+  let v=+r.error_reduction_pct,x=left+(i+.5)*step,y=scale(v),chosen=$("year").value
+  let color=chosen==="all"||chosen===r.year?"var(--teal)":"var(--blue)"
+  svg+=`<rect x="${x-step*.31}" y="${y}" width="${step*.62}" height="${scale(0)-y}" rx="2" fill="${color}"><title>${r.year} 年，降幅 ${pc(v)}</title></rect>`
+  if(step>32||chosen===r.year)svg+=txt(x,y-6,f(v,1),'text-anchor="middle" class="direct"')
+  svg+=txt(x,h-9,narrow?r.year.slice(2):r.year,'text-anchor="middle"')
+ })
+ el.setAttribute("height",h);el.innerHTML=svg
+ let a=db.annual.find(r=>r.year===$("year").value)
+ set("yearText",`<span>${a.year==="all"?"全期":a.year+" 年"} · ${a.matured} 笔</span><span>误差 ${f(a.atr_error,4)} → ${f(a.forecast_error,4)}</span><b class="positive">减少 ${pc(a.error_reduction_pct)}</b>`)
+}
+const names={mid:"固定 ATR 预算",har:"三周期线性模型",range:"按预测调整",neutral:"校准平均预算",smear:"校正对数偏差"}
+function sizing(){
+ const key=$("policy").value, a=db.tracking.mid,b=db.tracking[key],n=+all.matured
+ const group=k=>{
+  const t=db.tracking[k],q=[t.below_75,t.within_25,t.above_125]
+  return `<div class="range-row"><div class="row"><b>${names[k]}</b><span>达标 ${pc(100*q[1]/n)}</span></div><div class="stack" aria-hidden="true">${q.map(x=>`<i style="width:${100*x/n}%"></i>`).join("")}</div><div class="bars"><span>低于 75%　${q[0]} 笔</span><b class="positive">75%–125%　${q[1]} 笔</b><span class="negative">高于 125%　${q[2]} 笔</span></div></div>`
+ }
+ set("rangeBars",group("mid")+group(key))
+ const diff=b.above_125-a.above_125
+ set("rangeText",`平均绝对偏差减少 <b>${pc(100*(1-b.mean_abs_deviation/a.mean_abs_deviation))}</b>，达标交易多了 <b>${b.within_25-a.within_25} 笔</b>。超过目标 25% 的交易${diff>0?"增加":"减少"} ${Math.abs(diff)} 笔。`)
+ set("sizes",Object.keys(names).map(k=>{
+  const t=db.tracking[k],m=db.profit[k]
+  return row([names[k],pc(100*t.mean_abs_deviation),t.above_150,pc(m.average_capital_use_pct),pc(m.cumulative_return_pct),pc(m.max_drawdown_pct)],key===k)
+ }).join(""))
+ $("sizeMethod").textContent={range:"预测波幅较大就少买，较小就多买。止损风险预算限制在 0.25% 到 0.50% 之间。相对固定仓位，1,851 笔交易改变了股数。",neutral:"每年利用此前的训练交易求出一个校准系数，让校准后的平均计划预算与固定方案相同。实际样本的平均资金占用仍可能不同。",smear:"从对数尺度还原到美元时，用训练残差的指数均值做校正，减少波幅被系统性低估的影响。",har:"只用最近 1、5、22 个交易日的波幅信息拟合一个线性模型，检验更简单的方案能做到什么程度。"}[key]
+}
+const group=()=>db.gates[+$("window").value]
+function curve(){
+ const el=$("curve"),d=group().curves,w=el.clientWidth,h=w<480?210:270
+ const values=d.flatMap(t=>t.slice(1)),lo=Math.min(0,...values),hi=Math.max(0,...values),pad=(hi-lo)*.06
+ const top=hi+pad,bottom=lo-pad
+ const x=i=>51+i*(w-60)/(d.length-1),y=v=>12+(top-v)*(h-44)/(top-bottom)
+ let svg=""
+ for(let k=0;k<=4;k++){
+  const val=bottom+(top-bottom)*k/4
+  svg+=line(51,y(val),w-9,y(val))+txt(45,y(val)+4,pc(val,1),'text-anchor="end"')
+ }
+ svg+=line(51,y(0),w-9,y(0),"var(--dim)")
+ for(const c of [1,2]){
+  const path=d.map((r,i)=>(i===0?"M":"L")+x(i).toFixed(1)+" "+y(r[c]).toFixed(1)).join("")
+  svg+=`<path d="${path}" stroke="${c===1?'var(--blue)':'var(--teal)'}" fill="none" stroke-width="${c===1?1.65:2.1}" ${c===1?'stroke-dasharray="6 3"':''}/>`
+ }
+ const steps=w<440?2:5
+ for(let j=0;j<=steps;j++){
+  const ix=Math.round((d.length-1)*j/steps)
+  svg+=txt(x(ix),h-8,d[ix][0].slice(0,7),`text-anchor="${j===0?'start':j===steps?'end':'middle'}"`)
+ }
+ const a=+$("day").value,point=d[a]
+ svg+=line(x(a),10,x(a),h-32,"var(--ink)")
+ for(let c=1;c<=2;c++)svg+=`<circle cx="${x(a)}" cy="${y(point[c])}" r="4" fill="${c===1?'var(--blue)':'var(--teal)'}"/>`
+ el.setAttribute("height",h);el.innerHTML=svg
+ set("dayText",`<b>${point[0]}</b><span>海龟规则 ${pc(point[1],3)}</span><span>收益过滤器 ${pc(point[2],3)}</span><span>相差 ${signed(point[2]-point[1],3)} 个百分点</span>`)
+ $("day").setAttribute("aria-valuetext",$("dayText").textContent)
+}
+function gate(){
+ const g=group(),[a,b]=g.summary,diff=b[0]-a[0]
+ $("day").max=g.curves.length-1;$("day").value=$("day").max
+ set("delta",`<span class="${diff>0?'positive':'negative'}">${signed(diff,3)} 个百分点</span>`)
+ set("comparison",[a,b].map((v,i)=>row([i?"收益过滤器":"海龟规则",pc(v[0],3),pc(v[1],3),v[2],pc(v[3]),fmt(v[4])],i===1)).join(""))
+ $("orders").hidden=!g.ledger
+ if(g.ledger){
+  const t=g.contrib
+  set("gateText",`两组共同买入 ${t.both.count} 笔。只在规则组出现 ${t.rule_only.count} 笔，只在过滤组出现 ${t.forest_only.count} 笔。收益差的 95% 重抽区间为 [${f(g.ci[0])}, ${f(g.ci[1])}] 个百分点。固定每只基金的买入次数后，10,000 组错位对照中有 ${g.rotations[0].toLocaleString()} 组收益不低于模型。`)
+  const tickers=[...new Set(g.ledger.map(t=>t[0]))].sort()
+  set("ticker",opts([["*","全部 ETF"],...tickers.map(s=>[s,s])]))
+  page=0;events()
+ }else{
+  set("gateText","每年只用此前的 12 只开发基金历史数据重训，跨年保留仓位。连续运行时，过滤器降低了回撤，也减少了市场参与和累计回报。前后独立窗口的交易明细可在其他样本中查看。")
+ }
+ curve()
+}
+function events(){
+ const st=$("status").value,ticker=$("ticker").value
+ const list=group().ledger.filter(t=>(ticker==="*"||ticker===t[0])&&({all:true,changed:(t[6]===null)!==(t[7]===null),veto:!t[5]&&!t[3],added:t[6]===null&&t[7]!==null})[st])
+ const money=x=>x===null?"—":signed(x)
+ const start=page*8,shown=list.slice(start,start+8)
+ set("events",shown.length?shown.map(t=>row([t[1],t[0],signed(t[2],4),t[4]?"已持仓":t[6]!==null?"买入":"期末",t[5]?"已持仓":t[7]!==null?"买入":t[3]?"期末":"过滤",t[8]||"—",t[9]||(t[8]?"持有至期末":"—"),money(t[6]),money(t[7])])).join(""):'<tr><td colspan="9">此标的没有符合条件的信号。</td></tr>')
+ $("prev").disabled=page===0;$("next").disabled=start+8>=list.length
+ $("count").textContent=list.length?`${start+1}–${start+shown.length} / ${list.length} 条`:"0 条"
+}
+function display(name){
+ current=name
+ document.querySelectorAll("[data-view]").forEach(btn=>{
+  const selected=btn.dataset.view===name
+  btn.setAttribute("aria-pressed",selected);$(btn.dataset.view).hidden=!selected
+ })
+ ;({overview,forecast:annual,sizing,filter:gate})[name]()
+}
+set("cohort",opts(db.panels.map((g,i)=>[i,g.label])))
+$("cohort").onchange=overview;$("orderFund").onchange=pickFund;$("orderDate").onchange=pickOrder
+set("year",opts([["all","全期"],...years.map(r=>[r.year,r.year==="2026"?"2026 年 1–11 月":r.year+" 年"])]))
+set("window",opts(db.gates.map((g,i)=>[i,g.label])))
+$("gain").textContent=pc(all.error_reduction_pct)
+$("interval").textContent=`95% 重抽区间 ${pc(db.ci[0])} 至 ${pc(db.ci[1])}`
+$("spread").textContent=`11 个年度区间的平均绝对对数误差均下降，36 只 ETF 中有 ${db.improved} 只改善。2026 年只统计至 11 月底。误差降幅与收益率是不同指标。`
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>display(b.dataset.view))
+$("year").onchange=annual;$("policy").onchange=sizing;$("window").onchange=gate;$("day").oninput=curve
+for(const id of ["ticker","status"])$(id).onchange=()=>{page=0;events()}
+$("prev").onclick=()=>{page--;events()};$("next").onclick=()=>{page++;events()}
+window.addEventListener("resize",()=>{if(current==="filter")curve();else if(current==="forecast")annual()})
+display("overview")
+</script>
+</body>
+</html>
