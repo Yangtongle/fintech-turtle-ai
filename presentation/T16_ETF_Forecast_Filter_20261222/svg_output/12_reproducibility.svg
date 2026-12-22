@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <rect id="repro-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F8FB"/>
+
+  <g id="repro-header" data-pptx-bounds="64 44 1152 118">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="20" fill="#00A6A6">APPENDIX / REPRODUCIBILITY</text>
+    <text x="64" y="138" font-size="52" font-weight="bold" fill="#102A43">Evidence Can Be Replayed</text>
+  </g>
+
+  <g id="repro-counts" data-pptx-bounds="64 184 1152 182">
+    <rect x="64" y="184" width="268" height="182" rx="14" fill="#102A43"/>
+    <text x="92" y="226" font-family="Consolas, monospace" font-size="18" fill="#63D8D2">FULL-DATA TESTS</text>
+    <text x="92" y="310" font-size="68" font-weight="bold" fill="#FFFFFF">47</text>
+    <text x="196" y="304" font-size="26" font-weight="bold" fill="#FFFFFF">passed</text>
+
+    <rect x="358" y="184" width="268" height="182" rx="14" fill="#E5EEF5"/>
+    <text x="386" y="226" font-family="Consolas, monospace" font-size="18" fill="#52667A">CHECKSUMMED OUTPUTS</text>
+    <text x="386" y="310" font-size="68" font-weight="bold" fill="#102A43">177</text>
+    <text x="498" y="304" font-size="24" fill="#52667A">files</text>
+
+    <rect x="652" y="184" width="268" height="182" rx="14" fill="#E5EEF5"/>
+    <text x="680" y="226" font-family="Consolas, monospace" font-size="18" fill="#52667A">DAILY VALUATIONS</text>
+    <text x="680" y="310" font-size="60" font-weight="bold" fill="#102A43">16,458</text>
+    <text x="680" y="344" font-size="22" fill="#52667A">rows reconciled</text>
+
+    <rect x="946" y="184" width="270" height="182" rx="14" fill="#DDF3F2"/>
+    <text x="974" y="226" font-family="Consolas, monospace" font-size="18" fill="#075E61">FIVE-DAY LABELS</text>
+    <text x="974" y="310" font-size="60" font-weight="bold" fill="#102A43">3,180</text>
+    <text x="974" y="344" font-size="22" fill="#52667A">entries checked</text>
+  </g>
+
+  <g id="repro-path" data-pptx-bounds="64 398 1152 150">
+    <rect x="64" y="398" width="1152" height="150" rx="14" fill="#102A43"/>
+    <line x1="150" y1="464" x2="1130" y2="464" stroke="#2D536F" stroke-width="4"/>
+    <circle cx="150" cy="464" r="10" fill="#63D8D2"/>
+    <circle cx="395" cy="464" r="10" fill="#63D8D2"/>
+    <circle cx="640" cy="464" r="10" fill="#63D8D2"/>
+    <circle cx="885" cy="464" r="10" fill="#63D8D2"/>
+    <circle cx="1130" cy="464" r="10" fill="#F5B66F"/>
+    <text x="150" y="430" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Input manifest</text>
+    <text x="395" y="430" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Frozen models</text>
+    <text x="640" y="430" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle">14 stages</text>
+    <text x="885" y="430" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle">SHA-256 checks</text>
+    <text x="1130" y="430" font-size="22" font-weight="bold" fill="#F5B66F" text-anchor="middle">Audited outputs</text>
+    <text x="640" y="516" font-size="22" fill="#D6E4EE" text-anchor="middle">Clean checkout: 45 checks run without market data; 2 data-dependent checks are marked skipped.</text>
+  </g>
+
+  <g id="repro-note" data-pptx-bounds="64 574 1152 52">
+    <text x="64" y="606" font-size="20" fill="#52667A">Full-price files live in the course package. The repository stores manifests, models, code and summaries.</text>
+  </g>
+
+  <g id="repro-footer" data-pptx-bounds="64 640 1152 48">
+    <text x="64" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A">Source: README.md · output/checks/results.sha256 · model manifest</text>
+    <text x="1216" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A" text-anchor="end">12</text>
+  </g>
+</svg>

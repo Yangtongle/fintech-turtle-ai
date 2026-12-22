@@ -1,0 +1,10 @@
+# From a daily range forecast to share quantities
+
+The original entry-level tests gave smaller mean tracking errors but more observations above 125% of the target in the first transfer panel. The continuous 2016–November 2026 rolling forecast and gate comparisons have also been observed. This additional analysis investigates that trade-off, conditional on the same 1,900 unfiltered purchases in 36 funds. It is exploratory. Do not use the result to change the locked models.
+
+Use the continuous history and the original 0.375% midpoint. Reproduce the pre-existing short, constant, three-lag, raw forecast, payoff, mixture and two cost-aware sizing policies. Include two explicit scale corrections for the range model to test whether forecasting skill survives a change in average risk.
+
+* Smearing correction. Multiply the log-scale forecast after exponentiation by the simple mean of the exponentiated training residuals. This follows the retransformation idea in Duan (1983), doi 10.1080/01621459.1983.10478017. It is a diagnostic applied to a nonlinear mixture. A constant residual distribution is not assumed to hold for every fund.
+* Average budget correction. Apply a common multiplier to forecast ranges so that the average clipped budget on prior development-fund purchases with complete five-day labels equals 0.375%. Solve monotonically by bisection. No transfer data enter either correction. Both corrections use the annual fit on previously observed development data, with no contemporaneous realized returns.
+
+Keep all entry and exit dates, share limits and actual costs. Report mean absolute and root mean squared relative deviation, the fraction within ±25% of target, undershoots and overshoots, mean occupied capital, net performance and drawdown. Interpret deviations as a range proxy only. Report daily return resampling and entry-score resampling in paired blocks. Cross-check all account paths and the reference strategy against the previous continuous result. Use the unadjusted forecast as the primary model throughout.

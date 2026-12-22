@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <rect id="engine-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F8FB"/>
+
+  <g id="engine-header" data-pptx-bounds="64 44 1152 118">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="20" fill="#00A6A6">03 / ONE ENGINE, TWO DECISIONS</text>
+    <text x="64" y="138" font-size="52" font-weight="bold" fill="#102A43">One Engine. Two AI Decisions.</text>
+  </g>
+
+  <g id="engine-turtle" data-pptx-bounds="64 178 344 416">
+    <rect x="64" y="178" width="344" height="416" rx="16" fill="#102A43"/>
+    <text x="96" y="228" font-family="Consolas, monospace" font-size="20" fill="#9EB3C4">FIXED TURTLE ENGINE</text>
+    <text x="96" y="282" font-size="30" font-weight="bold" fill="#FFFFFF">20-day breakout</text>
+    <text x="96" y="320" font-size="24" fill="#D6E4EE">Enter at next open</text>
+    <line x1="96" y1="344" x2="376" y2="344" stroke="#2D536F" stroke-width="2"/>
+    <text x="96" y="386" font-size="30" font-weight="bold" fill="#FFFFFF">Initial stop</text>
+    <text x="96" y="424" font-size="24" fill="#D6E4EE">Two ATRs below entry</text>
+    <line x1="96" y1="448" x2="376" y2="448" stroke="#2D536F" stroke-width="2"/>
+    <text x="96" y="490" font-size="30" font-weight="bold" fill="#FFFFFF">10-day low exit</text>
+    <text x="96" y="528" font-size="24" fill="#D6E4EE">0.10% cost per side</text>
+    <text x="96" y="568" font-size="20" fill="#F5B66F">Timing and exits stay fixed</text>
+  </g>
+
+  <g id="engine-links" data-pptx-bounds="408 178 62 416">
+    <line x1="424" y1="386" x2="470" y2="270" stroke="#00A6A6" stroke-width="4"/>
+    <circle cx="424" cy="386" r="8" fill="#00A6A6"/>
+    <circle cx="470" cy="270" r="8" fill="#00A6A6"/>
+    <line x1="424" y1="386" x2="470" y2="502" stroke="#F2994A" stroke-width="4"/>
+    <circle cx="424" cy="386" r="8" fill="#F2994A"/>
+    <circle cx="470" cy="502" r="8" fill="#F2994A"/>
+  </g>
+
+  <g id="engine-range" data-pptx-bounds="470 178 746 184">
+    <rect x="470" y="178" width="746" height="184" rx="16" fill="#DDF3F2"/>
+    <text x="502" y="222" font-family="Consolas, monospace" font-size="20" fill="#075E61">DECISION 1 · HOW MUCH?</text>
+    <text x="502" y="276" font-size="34" font-weight="bold" fill="#102A43">Range forecast → share count</text>
+    <text x="502" y="320" font-size="26" fill="#334E56">Entries and exits stay fixed. Only position size changes.</text>
+  </g>
+
+  <g id="engine-payoff" data-pptx-bounds="470 390 746 204">
+    <rect x="470" y="390" width="746" height="204" rx="16" fill="#FFF2E4"/>
+    <text x="502" y="434" font-family="Consolas, monospace" font-size="20" fill="#B85F16">DECISION 2 · WHETHER?</text>
+    <text x="502" y="488" font-size="34" font-weight="bold" fill="#102A43">Payoff forecast → accept or reject</text>
+    <text x="502" y="532" font-size="24" fill="#5B4737">A separate replay measures net return and drawdown.</text>
+  </g>
+
+  <g id="engine-footer" data-pptx-bounds="64 640 1152 48">
+    <text x="64" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A">Source: study design · fixed Turtle rules and separate model experiments</text>
+    <text x="1216" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A" text-anchor="end">04</text>
+  </g>
+</svg>

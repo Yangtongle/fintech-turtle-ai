@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <rect id="payoff-model-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F8FB"/>
+
+  <g id="payoff-model-header" data-pptx-bounds="64 44 1152 118">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="20" fill="#00A6A6">07 / PAYOFF MODEL</text>
+    <text x="64" y="138" font-size="52" font-weight="bold" fill="#102A43">Can a Forest Rank Payoff?</text>
+  </g>
+
+  <g id="payoff-model-flow" data-pptx-bounds="64 184 1152 344">
+    <rect x="64" y="230" width="224" height="190" rx="14" fill="#E5EEF5"/>
+    <text x="176" y="278" font-family="Consolas, monospace" font-size="20" fill="#52667A" text-anchor="middle">1 / OUTCOME</text>
+    <text x="176" y="334" font-size="28" font-weight="bold" fill="#102A43" text-anchor="middle">Completed trade</text>
+    <text x="176" y="374" font-size="24" fill="#52667A" text-anchor="middle">Actual net P&amp;L</text>
+
+    <line x1="288" y1="326" x2="352" y2="326" stroke="#F2994A" stroke-width="4"/>
+    <circle cx="320" cy="326" r="7" fill="#F2994A"/>
+
+    <rect x="352" y="230" width="224" height="190" rx="14" fill="#FFF2E4"/>
+    <text x="464" y="278" font-family="Consolas, monospace" font-size="20" fill="#B85F16" text-anchor="middle">2 / TARGET</text>
+    <text x="464" y="334" font-size="28" font-weight="bold" fill="#102A43" text-anchor="middle">Payoff per unit R</text>
+    <text x="464" y="374" font-size="24" fill="#52667A" text-anchor="middle">net P&amp;L ÷ initial risk</text>
+
+    <line x1="576" y1="326" x2="640" y2="326" stroke="#F2994A" stroke-width="4"/>
+    <circle cx="608" cy="326" r="7" fill="#F2994A"/>
+
+    <rect x="640" y="230" width="224" height="190" rx="14" fill="#FFF2E4"/>
+    <text x="752" y="278" font-family="Consolas, monospace" font-size="20" fill="#B85F16" text-anchor="middle">3 / MODEL</text>
+    <text x="752" y="334" font-size="28" font-weight="bold" fill="#102A43" text-anchor="middle">300-tree forest</text>
+    <text x="752" y="374" font-size="24" fill="#52667A" text-anchor="middle">Predict relative payoff</text>
+
+    <line x1="864" y1="326" x2="928" y2="326" stroke="#F2994A" stroke-width="4"/>
+    <circle cx="896" cy="326" r="7" fill="#F2994A"/>
+
+    <rect x="928" y="230" width="288" height="190" rx="14" fill="#102A43"/>
+    <text x="1072" y="278" font-family="Consolas, monospace" font-size="20" fill="#F5B66F" text-anchor="middle">4 / DECISION</text>
+    <text x="1072" y="334" font-size="32" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Payoff &gt; 0?</text>
+    <text x="1072" y="378" font-size="26" font-weight="bold" fill="#63D8D2" text-anchor="middle">Accept</text>
+    <text x="1148" y="378" font-size="26" font-weight="bold" fill="#F5B66F" text-anchor="middle">Reject</text>
+  </g>
+
+  <g id="payoff-model-note" data-pptx-bounds="64 540 1152 66">
+    <rect x="64" y="540" width="1152" height="66" rx="12" fill="#FFF2E4"/>
+    <text x="94" y="580" font-size="24" font-weight="bold" fill="#8B4B14">Development rank correlation was only 0.0434.</text>
+    <text x="920" y="580" font-size="22" fill="#5B4737">Chosen before evaluation.</text>
+  </g>
+
+  <g id="payoff-model-footer" data-pptx-bounds="64 640 1152 48">
+    <text x="64" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A">Source: selection.json · model manifest · payoff forest</text>
+    <text x="1216" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A" text-anchor="end">08</text>
+  </g>
+</svg>

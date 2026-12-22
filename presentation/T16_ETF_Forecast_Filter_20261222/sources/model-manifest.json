@@ -1,0 +1,25 @@
+{
+  "trained_to": "2021-12-31",
+  "file": "turtle-2021.json",
+  "sha256": "b2ea109cc1ae19ee202f5970162ea84acf218cb3042cde58b399d9009049ca1c",
+  "training": {
+    "daily_fit": 33168,
+    "trades": 623,
+    "winners": 241,
+    "average_win": 1.7962150620184454,
+    "average_nonwin": -0.8931833452412347,
+    "mean_net_r": 0.1471778363792836
+  },
+  "payoff_trees": 300,
+  "payoff_nodes": 3516,
+  "boost_trees": 110,
+  "boost_nodes": 1870,
+  "signals_checked": {
+    "development-2022": 1207,
+    "transfer-2022": 1518,
+    "replication-2022": 2046,
+    "later-2026": 779,
+    "fixed-2022": 2194,
+    "fixed-2026": 501
+  }
+}

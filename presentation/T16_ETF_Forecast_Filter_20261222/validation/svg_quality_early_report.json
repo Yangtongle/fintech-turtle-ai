@@ -1,0 +1,602 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "early",
+  "target": "D:\\ProgramWork\\Labrepo\\金融科技与人工智能\\fintech-turtle-ai\\presentation\\T16_ETF_Forecast_Filter_20261222",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "d77fbe8d71ac984782b7dc57f7f66bed4847953aa12c99499ea27bacf5b2f937",
+    "file_count": 5,
+    "files": [
+      {
+        "file": "01_cover.svg",
+        "sha256": "43a7da8978c605d5c23edc70d731bdd9fccd2cc8b11592da14c723dfe33b8f28"
+      },
+      {
+        "file": "02_findings.svg",
+        "sha256": "8f9495ee80646095c42269c7b2c3546f9c25ef4c6d9740b4208705cad32a0e3b"
+      },
+      {
+        "file": "03_dataset.svg",
+        "sha256": "4bc8b54eaee6065d87dca81c1d6b23f3c6bb4d0089a611d62e81240a2c5f5e59"
+      },
+      {
+        "file": "04_engine.svg",
+        "sha256": "7acde34bfc5d2fc5eac5a34d11f6b83a5b382cfc7c6ec49c95041f47dbbc1b77"
+      },
+      {
+        "file": "05_range_model.svg",
+        "sha256": "746ffd51bebdbfde49c4b0451b8554a6027a32b236b40eefe110efbe2737f05e"
+      }
+    ]
+  },
+  "summary": {
+    "total": 5,
+    "passed": 0,
+    "warnings": 5,
+    "errors": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 9,
+      "issues": [
+        {
+          "file": "01_cover.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (9 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): cover-title:font-size None -> '76'; cover-title:font-weight None -> 'bold'; text[8]:font-size '76' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "01_cover.svg",
+          "message": "Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id=\"cover-decisions\"> x=860.0, y=290.0..326.0, 2 lines; <g id=\"cover-decisions\"> x=860.0, y=550.0..586.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+        },
+        {
+          "file": "02_findings.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (9 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): findings-footer:fill None -> '#52667A'; findings-footer:font-family None -> 'Consolas, monospace'; findings-footer:font-size None -> '16' (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "02_findings.svg",
+          "message": "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"findings-range\"> x=96.0, y=524.0..560.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+        },
+        {
+          "file": "03_dataset.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (9 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): dataset-footer:fill None -> '#52667A'; dataset-footer:font-family None -> 'Consolas, monospace'; dataset-footer:font-size None -> '16' (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "03_dataset.svg",
+          "message": "<text> (x=244, y=302; text='development ETFs') exceeds <g id=\"dataset-split\"> data-pptx-bounds on the horizontal axis: content (244.0, 276.5)-(519.4, 312.5), container (64.0, 178.0)-(514.0, 602.0), overflow horizontal 1.2%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈18.4 px per Latin char at 30px incl. headroom; ≈24 chars fit in 450 px"
+        },
+        {
+          "file": "04_engine.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (9 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): engine-footer:fill None -> '#52667A'; engine-footer:font-family None -> 'Consolas, monospace'; engine-footer:font-size None -> '16' (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "05_range_model.svg",
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (9 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): range-footer:fill None -> '#52667A'; range-footer:font-family None -> 'Consolas, monospace'; range-footer:font-size None -> '16' (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        },
+        {
+          "file": "05_range_model.svg",
+          "message": "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"range-model\"> x=660.0, y=424.0..460.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+        }
+      ]
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {
+      "#075E61": [
+        "03_dataset.svg",
+        "04_engine.svg"
+      ],
+      "#173A5E": [
+        "01_cover.svg"
+      ],
+      "#2D536F": [
+        "01_cover.svg",
+        "02_findings.svg",
+        "04_engine.svg",
+        "05_range_model.svg"
+      ],
+      "#32636A": [
+        "03_dataset.svg"
+      ],
+      "#334E56": [
+        "04_engine.svg"
+      ],
+      "#5B4737": [
+        "04_engine.svg"
+      ],
+      "#63D8D2": [
+        "01_cover.svg",
+        "02_findings.svg",
+        "05_range_model.svg"
+      ],
+      "#8A663E": [
+        "03_dataset.svg"
+      ],
+      "#9A5619": [
+        "03_dataset.svg"
+      ],
+      "#9EB3C4": [
+        "01_cover.svg",
+        "04_engine.svg"
+      ],
+      "#B85F16": [
+        "02_findings.svg",
+        "03_dataset.svg",
+        "04_engine.svg"
+      ],
+      "#D6E4EE": [
+        "01_cover.svg",
+        "02_findings.svg",
+        "03_dataset.svg",
+        "04_engine.svg",
+        "05_range_model.svg"
+      ],
+      "#DDF3F2": [
+        "03_dataset.svg",
+        "04_engine.svg"
+      ],
+      "#F5B66F": [
+        "01_cover.svg",
+        "04_engine.svg"
+      ],
+      "#FFF2E4": [
+        "02_findings.svg",
+        "03_dataset.svg",
+        "04_engine.svg"
+      ],
+      "#FFFFFF": [
+        "01_cover.svg",
+        "02_findings.svg",
+        "03_dataset.svg",
+        "04_engine.svg",
+        "05_range_model.svg"
+      ]
+    },
+    "fonts": {},
+    "sizes": {
+      "40": [
+        "05_range_model.svg"
+      ]
+    }
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 5,
+    "totals": {
+      "text_elements": 90,
+      "image_placements": 0,
+      "icons": 0,
+      "svg_geometry_elements": 42,
+      "preset_shapes": 0,
+      "page_frame_elements": 7,
+      "marker_uses": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 0,
+      "icons": 0,
+      "presets": 0,
+      "charts": 0,
+      "tables": 0,
+      "formulas": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "relationship_pages": 0,
+    "geometry_elements": {
+      "circle": 12,
+      "ellipse": 0,
+      "line": 12,
+      "path": 0,
+      "polygon": 0,
+      "polyline": 0,
+      "rect": 18
+    },
+    "preset_names": {},
+    "native_objects": {
+      "chart": 0,
+      "formula_block": 0,
+      "formula_inline": 0,
+      "other": 0,
+      "table": 0
+    },
+    "image_page_max_frame_share_range": []
+  },
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": []
+  },
+  "files": [
+    {
+      "file": "01_cover.svg",
+      "path": "D:\\ProgramWork\\Labrepo\\金融科技与人工智能\\fintech-turtle-ai\\presentation\\T16_ETF_Forecast_Filter_20261222\\svg_output\\01_cover.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (9 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): cover-title:font-size None -> '76'; cover-title:font-weight None -> 'bold'; text[8]:font-size '76' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id=\"cover-decisions\"> x=860.0, y=290.0..326.0, 2 lines; <g id=\"cover-decisions\"> x=860.0, y=550.0..586.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 14,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 3,
+              "circle": 2,
+              "ellipse": 0,
+              "line": 3,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 3,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas, monospace",
+          "Segoe UI, sans-serif"
+        ],
+        "text_elements": 14,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#173A5E",
+            "#2D536F",
+            "#63D8D2",
+            "#9EB3C4",
+            "#D6E4EE",
+            "#F5B66F",
+            "#FFFFFF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "43a7da8978c605d5c23edc70d731bdd9fccd2cc8b11592da14c723dfe33b8f28"
+    },
+    {
+      "file": "02_findings.svg",
+      "path": "D:\\ProgramWork\\Labrepo\\金融科技与人工智能\\fintech-turtle-ai\\presentation\\T16_ETF_Forecast_Filter_20261222\\svg_output\\02_findings.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (9 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): findings-footer:fill None -> '#52667A'; findings-footer:font-family None -> 'Consolas, monospace'; findings-footer:font-size None -> '16' (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"findings-range\"> x=96.0, y=524.0..560.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 18,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 0,
+              "ellipse": 0,
+              "line": 1,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas, monospace",
+          "Segoe UI, sans-serif"
+        ],
+        "text_elements": 18,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#2D536F",
+            "#63D8D2",
+            "#B85F16",
+            "#D6E4EE",
+            "#FFF2E4",
+            "#FFFFFF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "8f9495ee80646095c42269c7b2c3546f9c25ef4c6d9740b4208705cad32a0e3b"
+    },
+    {
+      "file": "03_dataset.svg",
+      "path": "D:\\ProgramWork\\Labrepo\\金融科技与人工智能\\fintech-turtle-ai\\presentation\\T16_ETF_Forecast_Filter_20261222\\svg_output\\03_dataset.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (9 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): dataset-footer:fill None -> '#52667A'; dataset-footer:font-family None -> 'Consolas, monospace'; dataset-footer:font-size None -> '16' (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "<text> (x=244, y=302; text='development ETFs') exceeds <g id=\"dataset-split\"> data-pptx-bounds on the horizontal axis: content (244.0, 276.5)-(519.4, 312.5), container (64.0, 178.0)-(514.0, 602.0), overflow horizontal 1.2%, vertical 0.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text; ≈18.4 px per Latin char at 30px incl. headroom; ≈24 chars fit in 450 px"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 23,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 5,
+              "circle": 3,
+              "ellipse": 0,
+              "line": 2,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas, monospace",
+          "Segoe UI, sans-serif"
+        ],
+        "text_elements": 23,
+        "tspan_elements": 1,
+        "contextual_values": {
+          "colors": [
+            "#075E61",
+            "#32636A",
+            "#8A663E",
+            "#9A5619",
+            "#B85F16",
+            "#D6E4EE",
+            "#DDF3F2",
+            "#FFF2E4",
+            "#FFFFFF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "4bc8b54eaee6065d87dca81c1d6b23f3c6bb4d0089a611d62e81240a2c5f5e59"
+    },
+    {
+      "file": "04_engine.svg",
+      "path": "D:\\ProgramWork\\Labrepo\\金融科技与人工智能\\fintech-turtle-ai\\presentation\\T16_ETF_Forecast_Filter_20261222\\svg_output\\04_engine.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (9 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): engine-footer:fill None -> '#52667A'; engine-footer:font-family None -> 'Consolas, monospace'; engine-footer:font-size None -> '16' (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 18,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 4,
+              "circle": 4,
+              "ellipse": 0,
+              "line": 4,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas, monospace",
+          "Segoe UI, sans-serif"
+        ],
+        "text_elements": 18,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#075E61",
+            "#2D536F",
+            "#334E56",
+            "#5B4737",
+            "#9EB3C4",
+            "#B85F16",
+            "#D6E4EE",
+            "#DDF3F2",
+            "#F5B66F",
+            "#FFF2E4",
+            "#FFFFFF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "7acde34bfc5d2fc5eac5a34d11f6b83a5b382cfc7c6ec49c95041f47dbbc1b77"
+    },
+    {
+      "file": "05_range_model.svg",
+      "path": "D:\\ProgramWork\\Labrepo\\金融科技与人工智能\\fintech-turtle-ai\\presentation\\T16_ETF_Forecast_Filter_20261222\\svg_output\\05_range_model.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (9 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): range-footer:fill None -> '#52667A'; range-footer:font-family None -> 'Consolas, monospace'; range-footer:font-size None -> '16' (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"range-model\"> x=660.0, y=424.0..460.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+      ],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "carrier_receipt": {
+          "text_elements": 17,
+          "images": {
+            "placements": 0,
+            "files": [],
+            "max_frame_share": 0.0
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 2,
+              "circle": 3,
+              "ellipse": 0,
+              "line": 2,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 1,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 0
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Consolas, monospace",
+          "Segoe UI, sans-serif"
+        ],
+        "text_elements": 17,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#2D536F",
+            "#63D8D2",
+            "#D6E4EE",
+            "#FFFFFF"
+          ]
+        },
+        "sparse_typography_sizes": {
+          "40": 1
+        }
+      },
+      "passed": true,
+      "source_sha256": "746ffd51bebdbfde49c4b0451b8554a6027a32b236b40eefe110efbe2737f05e"
+    }
+  ]
+}

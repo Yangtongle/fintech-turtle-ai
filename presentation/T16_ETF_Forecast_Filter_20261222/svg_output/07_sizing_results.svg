@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <rect id="sizing-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F8FB"/>
+
+  <g id="sizing-header" data-pptx-bounds="64 44 1152 118">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="20" fill="#00A6A6">06 / SIZING RESULT</text>
+    <text x="64" y="138" font-size="52" font-weight="bold" fill="#102A43">Calibration Tightens Exposure</text>
+  </g>
+
+  <g id="exposure-band-table" data-pptx-bounds="64 178 724 292" data-pptx-replace-with="table" data-pptx-fallback-sha256="300c32babd78ca98b56b18d50a6e6a98da3674a00cdb8f285b635e7ab6f187ee">
+    <metadata type="application/json">
+{
+  "schema": "ppt-master.semantic-table.v2",
+  "x": 64,
+  "y": 178,
+  "width": 724,
+  "height": 292,
+  "name": "exposure-band-table",
+  "columns": ["Sizing policy", "Below 75% of target", "Within ±25% of target", "Above 125% of target"],
+  "rows": [
+    ["Fixed midpoint", "932", "1,867", "381"],
+    ["Calibrated forecast", "893", "1,956", "331"]
+  ],
+  "column_widths": [1.35, 1, 1.2, 1.15],
+  "row_heights": [0.9, 1, 1],
+  "header_rows": 1,
+  "style": {
+    "font_family": "Segoe UI, sans-serif",
+    "font_size": 24,
+    "header_font_size": 19,
+    "band_row": false,
+    "header_fill": "#102A43",
+    "header_text": "#FFFFFF",
+    "body_fill": "#F4F8FB",
+    "body_text": "#172B3A",
+    "border_color": "#C5D4E0",
+    "border_width": 1,
+    "padding": 8,
+    "valign": "middle"
+  }
+}
+    </metadata>
+    <rect x="64" y="178" width="724" height="70" fill="#102A43"/>
+    <rect x="64" y="248" width="724" height="108" fill="#EEF4F8"/>
+    <line x1="64" y1="248" x2="788" y2="248" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="64" y1="356" x2="788" y2="356" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="64" y1="470" x2="788" y2="470" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="302" y1="248" x2="302" y2="470" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="484" y1="248" x2="484" y2="470" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="660" y1="248" x2="660" y2="470" stroke="#C5D4E0" stroke-width="1"/>
+    <g font-size="19" font-weight="bold" fill="#FFFFFF" text-anchor="middle">
+      <text x="183" y="219">Sizing policy</text>
+      <text x="393" y="209">Below 75%</text>
+      <text x="393" y="233">of target</text>
+      <text x="572" y="209">Within ±25%</text>
+      <text x="572" y="233">of target</text>
+      <text x="724" y="209">Above 125%</text>
+      <text x="724" y="233">of target</text>
+    </g>
+    <g font-size="24" fill="#172B3A">
+      <text x="88" y="308" font-weight="bold" fill="#102A43">Fixed midpoint</text>
+      <text x="466" y="308" font-family="Consolas, monospace" text-anchor="end">932</text>
+      <text x="642" y="308" font-family="Consolas, monospace" text-anchor="end">1,867</text>
+      <text x="770" y="308" font-family="Consolas, monospace" text-anchor="end">381</text>
+
+      <text x="88" y="420" font-weight="bold" fill="#075E61">Calibrated forecast</text>
+      <text x="466" y="420" font-family="Consolas, monospace" text-anchor="end">893</text>
+      <text x="642" y="420" font-family="Consolas, monospace" text-anchor="end">1,956</text>
+      <text x="770" y="420" font-family="Consolas, monospace" text-anchor="end">331</text>
+    </g>
+  </g>
+
+  <g id="sizing-hero" data-pptx-bounds="824 178 392 292">
+    <rect x="824" y="178" width="392" height="292" rx="16" fill="#DDF3F2"/>
+    <text x="856" y="228" font-family="Consolas, monospace" font-size="20" fill="#075E61">OVER-TARGET ENTRIES</text>
+    <text x="856" y="342" font-size="76" font-weight="bold" fill="#102A43">−50</text>
+    <text x="856" y="394" font-size="24" font-weight="bold" fill="#102A43">fewer entries above 125%</text>
+    <text x="856" y="434" font-size="22" fill="#52667A">Counts sum to 3,180 entries.</text>
+  </g>
+
+  <g id="sizing-meaning" data-pptx-bounds="64 504 1152 92">
+    <rect x="64" y="504" width="1152" height="92" rx="12" fill="#102A43"/>
+    <text x="94" y="540" font-size="24" font-weight="bold" fill="#FFFFFF">More entries land inside the target band.</text>
+    <text x="94" y="574" font-size="22" fill="#D6E4EE">Still, 122 entries exceed 150% of target. A range forecast measures exposure, not maximum loss.</text>
+  </g>
+
+  <g id="sizing-footer" data-pptx-bounds="64 640 1152 48">
+    <text x="64" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A">Source: pooled diagnostics · exposure tracking on 3,180 entries</text>
+    <text x="1216" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A" text-anchor="end">07</text>
+  </g>
+</svg>

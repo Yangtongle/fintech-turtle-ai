@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Segoe UI, sans-serif" data-pptx-page-role="cover">
+  <rect id="cover-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#102A43"/>
+  <circle id="cover-glow" data-pptx-role="decoration" cx="1130" cy="66" r="310" fill="#00A6A6" fill-opacity="0.12"/>
+  <circle id="cover-orbit" data-pptx-role="decoration" cx="1130" cy="66" r="220" fill="none" stroke="#00A6A6" stroke-width="2" stroke-opacity="0.22"/>
+
+  <g id="cover-kicker" data-pptx-bounds="64 58 700 40">
+    <text x="64" y="86" font-family="Consolas, monospace" font-size="20" fill="#63D8D2">ETF TURTLE STRATEGY · RESEARCH STUDY</text>
+  </g>
+
+  <g id="cover-title" data-pptx-bounds="64 148 700 210">
+    <text x="64" y="246" font-size="76" font-weight="bold" fill="#FFFFFF">Predict Range.</text>
+    <text x="64" y="326" font-size="76" font-weight="bold" fill="#63D8D2">Predict Payoff.</text>
+  </g>
+
+  <g id="cover-subtitle" data-pptx-bounds="64 386 720 130">
+    <text x="64" y="430" font-size="32" fill="#D6E4EE">A breakout tells us when to look.</text>
+    <text x="64" y="478" font-size="32" font-weight="bold" fill="#FFFFFF">Two models answer how much and whether.</text>
+  </g>
+
+  <g id="cover-meta" data-pptx-bounds="64 602 700 46">
+    <text x="64" y="634" font-family="Consolas, monospace" font-size="20" fill="#9EB3C4">72 US ETFs · 2016–2026 replay · Course research deck</text>
+  </g>
+
+  <g id="cover-decisions" data-pptx-bounds="820 120 396 536">
+    <rect x="820" y="120" width="396" height="228" rx="16" fill="#173A5E"/>
+    <text x="860" y="164" font-family="Consolas, monospace" font-size="20" fill="#63D8D2">HOW MUCH?</text>
+    <text x="860" y="218" font-size="34" font-weight="bold" fill="#FFFFFF">Range forecast</text>
+    <line x1="860" y1="244" x2="1176" y2="244" stroke="#2D536F" stroke-width="2"/>
+    <text x="860" y="290" font-size="26" fill="#D6E4EE">Predict next 5-day range</text>
+    <text x="860" y="326" font-size="26" fill="#D6E4EE">Use it to set position size</text>
+
+    <line x1="1018" y1="350" x2="1018" y2="378" stroke="#F2994A" stroke-width="3"/>
+    <rect x="820" y="380" width="396" height="240" rx="16" fill="#173A5E"/>
+    <text x="860" y="424" font-family="Consolas, monospace" font-size="20" fill="#F5B66F">WHETHER?</text>
+    <text x="860" y="478" font-size="34" font-weight="bold" fill="#FFFFFF">Payoff filter</text>
+    <line x1="860" y1="504" x2="1176" y2="504" stroke="#2D536F" stroke-width="2"/>
+    <text x="860" y="550" font-size="26" fill="#D6E4EE">Predict net payoff per risk</text>
+    <text x="860" y="586" font-size="26" fill="#D6E4EE">Accept or reject the entry</text>
+  </g>
+</svg>

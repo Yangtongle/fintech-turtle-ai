@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <rect id="dataset-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F8FB"/>
+
+  <g id="dataset-header" data-pptx-bounds="64 44 1152 118">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="20" fill="#00A6A6">02 / STUDY DESIGN</text>
+    <text x="64" y="138" font-size="52" font-weight="bold" fill="#102A43">72 Funds. One Strict Split.</text>
+  </g>
+
+  <g id="dataset-split" data-pptx-bounds="64 178 470 424">
+    <rect x="64" y="178" width="450" height="424" rx="16" fill="#E5EEF5"/>
+    <text x="96" y="228" font-family="Consolas, monospace" font-size="20" fill="#52667A">LEARN vs CHECK</text>
+    <text x="96" y="332" font-size="76" font-weight="bold" fill="#00A6A6">12</text>
+    <text x="244" y="302" font-size="30" font-weight="bold" fill="#102A43">development ETFs</text>
+    <text x="244" y="340" font-size="24" fill="#52667A">used to fit and select</text>
+    <line x1="96" y1="388" x2="482" y2="388" stroke="#C5D4E0" stroke-width="2"/>
+    <text x="96" y="492" font-size="76" font-weight="bold" fill="#102A43">60</text>
+    <text x="244" y="458" font-size="30" font-weight="bold" fill="#102A43">evaluation ETFs</text>
+    <text x="244" y="496" font-size="24" fill="#52667A">never used in fitting</text>
+    <text x="96" y="558" font-size="24" fill="#52667A">Equity, sector, country,<tspan x="96" dy="32">bond and commodity funds.</tspan></text>
+  </g>
+
+  <g id="dataset-timeline" data-pptx-bounds="550 178 666 424">
+    <line x1="576" y1="294" x2="1188" y2="294" stroke="#102A43" stroke-width="4"/>
+    <circle cx="576" cy="294" r="10" fill="#102A43"/>
+    <circle cx="1018" cy="294" r="10" fill="#00A6A6"/>
+    <circle cx="1188" cy="294" r="10" fill="#F2994A"/>
+    <text x="576" y="260" font-family="Consolas, monospace" font-size="20" fill="#102A43">2016</text>
+    <text x="1018" y="260" font-family="Consolas, monospace" font-size="20" fill="#00A6A6" text-anchor="middle">2022</text>
+    <text x="1188" y="260" font-family="Consolas, monospace" font-size="20" fill="#B85F16" text-anchor="end">2026</text>
+
+    <rect x="550" y="330" width="666" height="104" rx="12" fill="#102A43"/>
+    <text x="578" y="370" font-size="24" font-weight="bold" fill="#FFFFFF">Continuous replay · Jan 2016–Nov 2026</text>
+    <text x="578" y="405" font-size="24" fill="#D6E4EE">Models refresh using prior-year development data only.</text>
+
+    <rect x="550" y="462" width="392" height="82" rx="12" fill="#DDF3F2"/>
+    <text x="578" y="496" font-size="24" font-weight="bold" fill="#075E61">Fixed window · 2022–2025</text>
+    <text x="578" y="526" font-size="20" fill="#32636A">frozen fit through 2021</text>
+
+    <rect x="960" y="462" width="256" height="82" rx="12" fill="#FFF2E4"/>
+    <text x="986" y="496" font-size="24" font-weight="bold" fill="#9A5619">Jan–Nov 2026</text>
+    <text x="986" y="526" font-size="20" fill="#8A663E">frozen fit through 2021</text>
+
+    <text x="550" y="594" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#102A43">3,180 simulated entries</text>
+    <text x="850" y="594" font-size="22" fill="#52667A">Each sleeve starts with USD 50k.</text>
+  </g>
+
+  <g id="dataset-footer" data-pptx-bounds="64 640 1152 48">
+    <text x="64" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A">Source: study-design.md · selection.json · pooled-diagnostics.json</text>
+    <text x="1216" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A" text-anchor="end">03</text>
+  </g>
+</svg>

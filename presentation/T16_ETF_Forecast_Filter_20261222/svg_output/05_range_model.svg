@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <rect id="range-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F8FB"/>
+
+  <g id="range-header" data-pptx-bounds="64 44 1152 118">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="20" fill="#00A6A6">04 / RANGE MODEL</text>
+    <text x="64" y="138" font-size="52" font-weight="bold" fill="#102A43">Forecast Range, Not Direction</text>
+  </g>
+
+  <g id="range-target" data-pptx-bounds="64 178 464 408">
+    <rect x="64" y="178" width="464" height="408" rx="16" fill="#102A43"/>
+    <text x="96" y="226" font-family="Consolas, monospace" font-size="20" fill="#63D8D2">PREDICTION TARGET</text>
+    <text x="96" y="292" font-size="34" font-weight="bold" fill="#FFFFFF">Future 5-session range</text>
+    <text x="96" y="350" font-family="Consolas, monospace" font-size="40" font-weight="bold" fill="#63D8D2">÷</text>
+    <text x="96" y="414" font-size="34" font-weight="bold" fill="#FFFFFF">Current ATR(20)</text>
+    <line x1="96" y1="454" x2="496" y2="454" stroke="#2D536F" stroke-width="2"/>
+    <text x="96" y="500" font-size="26" fill="#D6E4EE">Learn the log ratio.</text>
+    <text x="96" y="540" font-size="24" fill="#D6E4EE">Lower error guides position size.</text>
+  </g>
+
+  <g id="range-model" data-pptx-bounds="552 178 664 408">
+    <line x1="622" y1="236" x2="622" y2="510" stroke="#00A6A6" stroke-width="4"/>
+    <circle cx="622" cy="236" r="11" fill="#00A6A6"/>
+    <circle cx="622" cy="376" r="11" fill="#00A6A6"/>
+    <circle cx="622" cy="516" r="11" fill="#00A6A6"/>
+    <text x="660" y="244" font-size="30" font-weight="bold" fill="#102A43">Signal-day inputs</text>
+    <text x="660" y="284" font-size="26" fill="#52667A">Only information available at the close.</text>
+    <text x="660" y="384" font-size="30" font-weight="bold" fill="#102A43">Blend two learners</text>
+    <text x="660" y="424" font-size="26" fill="#52667A">Ridge regression + gradient-boosted trees</text>
+    <text x="660" y="460" font-size="26" fill="#52667A">Averaged on the log scale.</text>
+    <text x="660" y="524" font-size="30" font-weight="bold" fill="#102A43">Forecast → share quantity</text>
+    <text x="660" y="564" font-size="26" fill="#52667A">Smaller forecast range permits more shares.</text>
+  </g>
+
+  <g id="range-footer" data-pptx-bounds="64 640 1152 48">
+    <text x="64" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A">Source: study-design.md · selection.json · model-manifest.json</text>
+    <text x="1216" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A" text-anchor="end">05</text>
+  </g>
+</svg>
