@@ -3,6 +3,8 @@
 - Canvas is determined during authoring and recorded in spec_lock.md (Default) or the first SVG (Quick).
 - Created: 20261222
 
+Use the [reviewed PowerPoint deck](exports/T16_ETF_Forecast_Filter_20261222_095956.pptx) for presentation and PDF export. The raw SVGs predate the final PowerPoint edits. The speaker notes in `notes/` include the updated training window and exposure calculation.
+
 ## Directories
 
 - `svg_output/`: raw SVG output

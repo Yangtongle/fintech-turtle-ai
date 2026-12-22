@@ -9,7 +9,7 @@ Here is the main result. The range model works well as a risk tool. Its mean abs
 ---
 
 # 03_dataset
-The study uses 72 US-listed ETFs. Twelve development funds are used to fit and select the models. The other 60 funds are only used to check the result. This keeps the final evaluation separate from model fitting. The continuous replay runs from January 2016 to November 2026 and contains 3,180 simulated entries. It refreshes the models once a year using prior-year development data only. We also report two fixed windows: 2022 through 2025 and January through November 2026. Each ETF has its own 50,000 dollar sub-account.
+We used 72 US-listed ETFs. We trained and selected the models on 12 funds and evaluated them on the other 60. The continuous simulation covers 3,180 entries from January 2016 through November 2026. Each January, we refit both models using all eligible observations from the 12 development ETFs through the previous December. For two separate tests, we kept the models fitted through 2021 fixed. Those tests cover 2022 through 2025 and January through November 2026. Each ETF starts with its own $50,000 account.
 
 ---
 
@@ -24,12 +24,12 @@ The range model does not predict price direction. It predicts whether the next f
 ---
 
 # 06_range_results
-On 3,180 actual entries, ATR has a mean absolute log error of 0.2535. A simple HAR benchmark reaches 0.2436. The selected blend reaches 0.2152. That is a 15.10 percent reduction against ATR. The paired 95 percent interval for the gain is 11.15 to 19.15 percent. The result is broad. The forecast improves in 55 of the 60 funds. It also improves in every year from 2016 through 2026. This is strong evidence that the model measures volatility better than the ATR benchmark.
+Across 3,180 simulated entries, the mean absolute log error was 0.2535 for ATR, 0.2436 for the simple HAR benchmark and 0.2152 for the blend. The blend reduced error by 15.10 percent relative to ATR. The paired 95 percent interval for the reduction was 11.15 to 19.15 percent. The blend also beat ATR in 55 of the 60 funds and in each of the 11 annual comparisons. The 2026 comparison covers January through November.
 
 ---
 
 # 07_sizing_results
-Better range error matters only if it changes share counts in a useful way. We measure the five-day dollar range as a share of pre-entry equity. The target band is within 25 percent of 0.375 percent of equity. With the fixed midpoint, 932 entries are below target, 1,867 are inside the band, and 381 are above target. Training-only calibration changes these counts to 893, 1,956, and 331. So over-target positions fall by 50, and more trades land inside the band. Still, 122 entries exceed 150 percent of target. The forecast is a volatility proxy, not a maximum loss.
+Did better forecasts help us size positions? To measure exposure, we multiply the number of shares by twice the average daily true range over the next five trading sessions. Our target is 0.375 percent of the ETF account’s equity just before entry. The band runs from 75 to 125 percent of that target. With fixed sizing, 932 entries fell below the band, 1,867 were inside it and 381 exceeded it. After calibration on training data alone, the counts were 893, 1,956 and 331. That puts 89 more entries inside the band and 50 fewer above it. Even so, 122 entries exceeded 150 percent of the target. This measure of exposure cannot tell us the maximum possible loss.
 
 ---
 
