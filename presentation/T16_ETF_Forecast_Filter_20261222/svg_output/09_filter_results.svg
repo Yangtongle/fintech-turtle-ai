@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <rect id="filter-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F8FB"/>
+
+  <g id="filter-header" data-pptx-bounds="64 44 1152 118">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="20" fill="#00A6A6">08 / FILTER RESULT</text>
+    <text x="64" y="138" font-size="52" font-weight="bold" fill="#102A43">Payoff Filtering Is Unstable</text>
+  </g>
+
+  <g id="filter-results-table" data-pptx-bounds="64 178 870 294" data-pptx-replace-with="table" data-pptx-fallback-sha256="e5b5450db451de9ef3334bee75be882a53623d4a03bcef5e8fe209885856cb5a">
+    <metadata type="application/json">
+{
+  "schema": "ppt-master.semantic-table.v2",
+  "x": 64,
+  "y": 178,
+  "width": 870,
+  "height": 294,
+  "name": "filter-results-table",
+  "columns": ["Test window", "Rule only", "Payoff gate", "Gate − rule [95% CI]"],
+  "rows": [
+    ["Fixed · 2022–2025", "0.423%", "0.866%", "+0.443 pp [−0.339, +1.253]"],
+    ["Fixed · Jan–Nov 2026", "0.028%", "−0.053%", "−0.081 pp [−0.355, +0.184]"],
+    ["Rolling · 2016–2026", "3.749%", "2.740%", "−1.009 pp [−2.778, +0.628]"]
+  ],
+  "column_widths": [1.45, 0.85, 0.9, 1.75],
+  "row_heights": [0.85, 1, 1, 1],
+  "header_rows": 1,
+  "style": {
+    "font_family": "Segoe UI, sans-serif",
+    "font_size": 22,
+    "header_font_size": 18,
+    "band_row": false,
+    "header_fill": "#102A43",
+    "header_text": "#FFFFFF",
+    "body_fill": "#F4F8FB",
+    "body_text": "#172B3A",
+    "border_color": "#C5D4E0",
+    "border_width": 1,
+    "padding": 8,
+    "valign": "middle"
+  }
+}
+    </metadata>
+    <rect x="64" y="178" width="870" height="68" fill="#102A43"/>
+    <rect x="64" y="320" width="870" height="76" fill="#F8FBFC"/>
+    <line x1="64" y1="246" x2="934" y2="246" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="64" y1="320" x2="934" y2="320" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="64" y1="396" x2="934" y2="396" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="64" y1="472" x2="934" y2="472" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="322" y1="246" x2="322" y2="472" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="498" y1="246" x2="498" y2="472" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="674" y1="246" x2="674" y2="472" stroke="#C5D4E0" stroke-width="1"/>
+    <g font-size="18" font-weight="bold" fill="#FFFFFF" text-anchor="middle">
+      <text x="193" y="218">Test window</text>
+      <text x="410" y="218">Rule only</text>
+      <text x="586" y="218">Payoff gate</text>
+      <text x="804" y="218">Gate − rule [95% CI]</text>
+    </g>
+    <g font-size="22" fill="#172B3A">
+      <text x="84" y="289" font-weight="bold" fill="#102A43">Fixed · 2022–2025</text>
+      <text x="474" y="289" font-family="Consolas, monospace" text-anchor="end">0.423%</text>
+      <text x="650" y="289" font-family="Consolas, monospace" text-anchor="end">0.866%</text>
+      <text x="914" y="289" font-family="Consolas, monospace" text-anchor="end" fill="#0B9A6D">+0.443 pp [−0.339, +1.253]</text>
+
+      <text x="84" y="365" font-weight="bold" fill="#102A43">Fixed · Jan–Nov 2026</text>
+      <text x="474" y="365" font-family="Consolas, monospace" text-anchor="end">0.028%</text>
+      <text x="650" y="365" font-family="Consolas, monospace" text-anchor="end">−0.053%</text>
+      <text x="914" y="365" font-family="Consolas, monospace" text-anchor="end" fill="#B85F16">−0.081 pp [−0.355, +0.184]</text>
+
+      <text x="84" y="441" font-weight="bold" fill="#075E61">Rolling · 2016–2026</text>
+      <text x="474" y="441" font-family="Consolas, monospace" text-anchor="end">3.749%</text>
+      <text x="650" y="441" font-family="Consolas, monospace" text-anchor="end">2.740%</text>
+      <text x="914" y="441" font-family="Consolas, monospace" text-anchor="end" fill="#D64545">−1.009 pp [−2.778, +0.628]</text>
+    </g>
+  </g>
+
+  <g id="filter-interval" data-pptx-bounds="962 178 254 294">
+    <rect x="962" y="178" width="254" height="294" rx="16" fill="#FFF2E4"/>
+    <text x="990" y="226" font-family="Consolas, monospace" font-size="20" fill="#B85F16">READ THE INTERVALS</text>
+    <text x="990" y="302" font-size="52" font-weight="bold" fill="#102A43">3 / 3</text>
+    <text x="990" y="350" font-size="26" font-weight="bold" fill="#102A43">include zero</text>
+    <line x1="990" y1="382" x2="1188" y2="382" stroke="#E7C39F" stroke-width="2"/>
+    <text x="990" y="424" font-size="22" fill="#5B4737">No window gives a</text>
+    <text x="990" y="454" font-size="22" fill="#5B4737">clear return gain.</text>
+  </g>
+
+  <g id="filter-activity" data-pptx-bounds="64 500 1152 96">
+    <rect x="64" y="500" width="352" height="96" rx="12" fill="#E5EEF5"/>
+    <text x="92" y="534" font-size="20" fill="#52667A">ROLLING BUYS</text>
+    <text x="92" y="570" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#102A43">3,180 → 2,415</text>
+    <rect x="432" y="500" width="352" height="96" rx="12" fill="#E5EEF5"/>
+    <text x="460" y="534" font-size="20" fill="#52667A">MAX DRAWDOWN</text>
+    <text x="460" y="570" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#102A43">1.733% → 1.205%</text>
+    <rect x="800" y="500" width="416" height="96" rx="12" fill="#E5EEF5"/>
+    <text x="828" y="534" font-size="20" fill="#52667A">AVERAGE CAPITAL USE</text>
+    <text x="828" y="570" font-family="Consolas, monospace" font-size="24" font-weight="bold" fill="#102A43">12.20% → 9.76%</text>
+  </g>
+
+  <g id="filter-footer" data-pptx-bounds="64 640 1152 48">
+    <text x="64" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A">Source: pooled-fixed.csv · pooled-diagnostics.json · annual refit for the rolling run</text>
+    <text x="1216" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A" text-anchor="end">09</text>
+  </g>
+</svg>

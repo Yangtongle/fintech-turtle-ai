@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <rect id="findings-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F8FB"/>
+
+  <g id="findings-header" data-pptx-bounds="64 44 1152 118">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="20" fill="#00A6A6">01 / THE ANSWER IN ONE PAGE</text>
+    <text x="64" y="138" font-size="52" font-weight="bold" fill="#102A43">Accuracy Is Not Decision Value</text>
+  </g>
+
+  <g id="findings-range" data-pptx-bounds="64 178 500 408">
+    <rect x="64" y="178" width="500" height="408" rx="16" fill="#102A43"/>
+    <text x="96" y="230" font-family="Consolas, monospace" font-size="20" fill="#63D8D2">RANGE FORECAST</text>
+    <text x="96" y="346" font-size="76" font-weight="bold" fill="#FFFFFF">−15.10%</text>
+    <text x="96" y="396" font-size="28" font-weight="bold" fill="#FFFFFF">lower mean absolute log error</text>
+    <text x="96" y="442" font-size="28" fill="#D6E4EE">than the current ATR benchmark</text>
+    <line x1="96" y1="474" x2="532" y2="474" stroke="#2D536F" stroke-width="2"/>
+    <text x="96" y="524" font-size="26" fill="#D6E4EE">55 of 60 funds improve</text>
+    <text x="96" y="560" font-size="26" fill="#D6E4EE">11 of 11 years improve</text>
+  </g>
+
+  <g id="findings-calibration" data-pptx-bounds="590 178 626 190">
+    <rect x="590" y="178" width="626" height="190" rx="16" fill="#E5EEF5"/>
+    <text x="622" y="220" font-family="Consolas, monospace" font-size="20" fill="#52667A">CALIBRATED SIZING</text>
+    <text x="622" y="292" font-size="52" font-weight="bold" fill="#102A43">381 → 331</text>
+    <text x="930" y="278" font-size="26" font-weight="bold" fill="#0B9A6D">50 fewer</text>
+    <text x="930" y="314" font-size="24" fill="#52667A">over-target positions</text>
+  </g>
+
+  <g id="findings-payoff" data-pptx-bounds="590 392 626 194">
+    <rect x="590" y="392" width="626" height="194" rx="16" fill="#FFF2E4"/>
+    <text x="622" y="434" font-family="Consolas, monospace" font-size="20" fill="#B85F16">PAYOFF FILTER</text>
+    <text x="622" y="488" font-size="32" font-weight="bold" fill="#102A43">No stable return advantage</text>
+    <text x="622" y="532" font-size="26" fill="#52667A">+0.443 / −0.081 / −1.009 pp</text>
+    <text x="622" y="566" font-size="24" fill="#52667A">Every paired 95% interval includes zero.</text>
+  </g>
+
+  <g id="findings-footer" data-pptx-bounds="64 640 1152 48">
+    <text x="64" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A">Source: README and pooled study outputs, main commit 82ca2a1</text>
+    <text x="1216" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A" text-anchor="end">02</text>
+  </g>
+</svg>

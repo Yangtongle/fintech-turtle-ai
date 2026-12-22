@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Segoe UI, sans-serif" data-pptx-page-role="content">
+  <rect id="range-results-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F8FB"/>
+
+  <g id="range-results-header" data-pptx-bounds="64 44 1152 118">
+    <text x="64" y="78" font-family="Consolas, monospace" font-size="20" fill="#00A6A6">05 / RANGE RESULT</text>
+    <text x="64" y="138" font-size="52" font-weight="bold" fill="#102A43">Range Forecasts Beat ATR</text>
+  </g>
+
+  <g id="range-result-hero" data-pptx-bounds="64 180 380 398">
+    <rect x="64" y="180" width="350" height="398" rx="16" fill="#102A43"/>
+    <text x="94" y="230" font-family="Consolas, monospace" font-size="20" fill="#63D8D2">ERROR REDUCTION</text>
+    <text x="94" y="350" font-size="76" font-weight="bold" fill="#FFFFFF">−15.10%</text>
+    <text x="94" y="402" font-size="26" font-weight="bold" fill="#FFFFFF">mean absolute log error</text>
+    <text x="94" y="444" font-size="24" fill="#D6E4EE">against the ATR baseline</text>
+    <line x1="94" y1="476" x2="384" y2="476" stroke="#2D536F" stroke-width="2"/>
+    <text x="94" y="526" font-family="Consolas, monospace" font-size="20" fill="#F5B66F">95% interval</text>
+    <text x="94" y="558" font-family="Consolas, monospace" font-size="24" fill="#FFFFFF">11.15% to 19.15%</text>
+  </g>
+
+  <g id="forecast-error-table" data-pptx-bounds="450 180 766 282" data-pptx-replace-with="table" data-pptx-fallback-sha256="3074db79b302d9089ad8b7cb8350cae15df39f3dec59e6412ee492dac4d23ef4">
+    <metadata type="application/json">
+{
+  "schema": "ppt-master.semantic-table.v2",
+  "x": 450,
+  "y": 180,
+  "width": 766,
+  "height": 282,
+  "name": "forecast-error-table",
+  "columns": ["Model", "Mean absolute log error", "Change vs ATR"],
+  "rows": [
+    ["ATR(20)", "0.2535", "Baseline"],
+    ["Simple HAR benchmark", "0.2436", "3.9% lower"],
+    ["Ridge + boost blend", "0.2152", "15.1% lower"]
+  ],
+  "column_widths": [1.55, 1.25, 1],
+  "row_heights": [0.8, 1, 1, 1],
+  "header_rows": 1,
+  "style": {
+    "font_family": "Segoe UI, sans-serif",
+    "font_size": 24,
+    "header_font_size": 20,
+    "band_row": false,
+    "header_fill": "#102A43",
+    "header_text": "#FFFFFF",
+    "body_fill": "#F4F8FB",
+    "body_text": "#172B3A",
+    "border_color": "#C5D4E0",
+    "border_width": 1,
+    "padding": 10,
+    "valign": "middle"
+  }
+}
+    </metadata>
+    <rect x="450" y="180" width="766" height="58" fill="#102A43"/>
+    <line x1="450" y1="238" x2="1216" y2="238" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="450" y1="313" x2="1216" y2="313" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="450" y1="387" x2="1216" y2="387" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="450" y1="462" x2="1216" y2="462" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="768" y1="238" x2="768" y2="462" stroke="#C5D4E0" stroke-width="1"/>
+    <line x1="1096" y1="238" x2="1096" y2="462" stroke="#C5D4E0" stroke-width="1"/>
+    <g font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">
+      <text x="609" y="216">Model</text>
+      <text x="932" y="216">Mean absolute log error</text>
+      <text x="1156" y="216">Change vs ATR</text>
+    </g>
+    <g font-size="24" fill="#172B3A">
+      <text x="474" y="282" font-weight="bold" fill="#102A43">ATR(20)</text>
+      <text x="1058" y="282" font-family="Consolas, monospace" text-anchor="end">0.2535</text>
+      <text x="1156" y="282" text-anchor="middle">Baseline</text>
+
+      <text x="474" y="355" font-weight="bold" fill="#102A43">Simple HAR benchmark</text>
+      <text x="1058" y="355" font-family="Consolas, monospace" text-anchor="end">0.2436</text>
+      <text x="1156" y="355" text-anchor="middle">3.9% lower</text>
+
+      <text x="474" y="429" font-weight="bold" fill="#075E61">Ridge + boost blend</text>
+      <text x="1058" y="429" font-family="Consolas, monospace" text-anchor="end">0.2152</text>
+      <text x="1156" y="429" text-anchor="middle" font-weight="bold" fill="#0B9A6D">15.1% lower</text>
+    </g>
+  </g>
+
+  <g id="range-breadth" data-pptx-bounds="450 480 766 98">
+    <rect x="450" y="480" width="766" height="98" rx="12" fill="#E5EEF5"/>
+    <text x="480" y="520" font-family="Consolas, monospace" font-size="20" fill="#52667A">BROAD IMPROVEMENT</text>
+    <text x="480" y="554" font-size="24" font-weight="bold" fill="#102A43">55 of 60 funds improve</text>
+    <line x1="786" y1="506" x2="786" y2="558" stroke="#C5D4E0" stroke-width="2"/>
+    <text x="822" y="554" font-size="24" font-weight="bold" fill="#102A43">11 of 11 years improve</text>
+  </g>
+
+  <g id="range-results-footer" data-pptx-bounds="64 640 1152 48">
+    <text x="64" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A">Source: pooled diagnostics · continuous replay · 3,180 actual entries</text>
+    <text x="1216" y="670" font-family="Consolas, monospace" font-size="16" fill="#52667A" text-anchor="end">06</text>
+  </g>
+</svg>

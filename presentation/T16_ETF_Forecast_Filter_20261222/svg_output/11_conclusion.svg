@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     font-family="Segoe UI, sans-serif" data-pptx-page-role="ending">
+  <rect id="conclusion-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#102A43"/>
+  <circle id="conclusion-orbit-a" data-pptx-role="decoration" cx="1160" cy="80" r="220" fill="none" stroke="#00A6A6" stroke-width="2" stroke-opacity="0.22"/>
+  <circle id="conclusion-orbit-b" data-pptx-role="decoration" cx="1160" cy="80" r="138" fill="#00A6A6" fill-opacity="0.10"/>
+
+  <g id="conclusion-kicker" data-pptx-bounds="64 58 700 40">
+    <text x="64" y="86" font-family="Consolas, monospace" font-size="20" fill="#63D8D2">10 / CONCLUSION</text>
+  </g>
+
+  <g id="conclusion-title" data-pptx-bounds="64 150 900 132">
+    <text x="64" y="238" font-size="72" font-weight="bold" fill="#FFFFFF">Forecast Risk, Not Alpha</text>
+    <line x1="64" y1="272" x2="420" y2="272" stroke="#00A6A6" stroke-width="6"/>
+  </g>
+
+  <g id="conclusion-works" data-pptx-bounds="64 326 540 176">
+    <rect x="64" y="326" width="540" height="176" rx="16" fill="#173A5E"/>
+    <text x="96" y="370" font-family="Consolas, monospace" font-size="20" fill="#63D8D2">WHAT WORKS</text>
+    <text x="96" y="426" font-size="32" font-weight="bold" fill="#FFFFFF">Lower range error</text>
+    <text x="96" y="470" font-size="24" fill="#D6E4EE">Tighter range exposure tracking</text>
+  </g>
+
+  <g id="conclusion-open" data-pptx-bounds="644 326 572 176">
+    <rect x="644" y="326" width="572" height="176" rx="16" fill="#173A5E"/>
+    <text x="676" y="370" font-family="Consolas, monospace" font-size="20" fill="#F5B66F">WHAT IS UNPROVEN</text>
+    <text x="676" y="426" font-size="32" font-weight="bold" fill="#FFFFFF">Stable excess return</text>
+    <text x="676" y="470" font-size="24" fill="#D6E4EE">Gate signs flip; intervals include zero</text>
+  </g>
+
+  <g id="conclusion-next" data-pptx-bounds="64 544 1152 76">
+    <rect x="64" y="544" width="1152" height="76" rx="12" fill="#F4F8FB"/>
+    <text x="94" y="590" font-size="24" font-weight="bold" fill="#102A43">Next: paper trading with frozen models, new assets, and cost stress tests.</text>
+  </g>
+
+  <g id="conclusion-footer" data-pptx-bounds="64 642 1152 42">
+    <text x="64" y="670" font-size="18" fill="#9EB3C4">T16 · ETF Turtle Range and Payoff Study</text>
+    <text x="1216" y="670" font-family="Consolas, monospace" font-size="16" fill="#9EB3C4" text-anchor="end">11</text>
+  </g>
+</svg>

@@ -1,0 +1,1 @@
+A Turtle strategy looks for a breakout. That tells us when to look at a trade. But we still have two questions. How much should we buy? And should we buy at all? This study gives each question its own AI model. One model predicts the next five-day range. It helps set position size. The other model predicts the payoff of a completed trade. It decides whether to accept an entry.
